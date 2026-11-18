@@ -1,0 +1,267 @@
+@import "tailwindcss";
+
+/* ---------- Fonts (served from public/Font) ---------- */
+
+@font-face {
+  font-family: "Adobe Clean";
+  src: url("/Font/AdobeClean/_ttf/AdobeClean-Light.ttf") format("truetype");
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Adobe Clean";
+  src: url("/Font/AdobeClean/_ttf/AdobeClean-LightIt.ttf") format("truetype");
+  font-weight: 300;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Adobe Clean";
+  src: url("/Font/AdobeClean/_ttf/AdobeClean-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Adobe Clean";
+  src: url("/Font/AdobeClean/_ttf/AdobeClean-It.ttf") format("truetype");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Adobe Clean";
+  src: url("/Font/AdobeClean/AdobeClean-Medium.otf") format("opentype");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Adobe Clean";
+  src: url("/Font/AdobeClean/_ttf/AdobeClean-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Adobe Clean";
+  src: url("/Font/AdobeClean/_ttf/AdobeClean-BoldIt.ttf") format("truetype");
+  font-weight: 700;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Adobe Clean";
+  src: url("/Font/AdobeClean/_ttf/AdobeClean-ExtraBold.ttf") format("truetype");
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Adobe Clean";
+  src: url("/Font/AdobeClean/_ttf/AdobeClean-ExtraBoldIt.ttf") format("truetype");
+  font-weight: 800;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Adobe Clean";
+  src: url("/Font/AdobeClean/_ttf/AdobeClean-Black.ttf") format("truetype");
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Adobe Clean";
+  src: url("/Font/AdobeClean/_ttf/AdobeClean-BlackIt.ttf") format("truetype");
+  font-weight: 900;
+  font-style: italic;
+  font-display: swap;
+}
+
+/* ---------- Design tokens ----------
+   Breakpoints mirror the original max-width media queries, used via
+   Tailwind's `max-*` variants (e.g. `max-md:` = the old @media (max-width: 768px)). */
+
+@theme {
+  --breakpoint-xs: 421px;
+  --breakpoint-sm: 561px;
+  --breakpoint-md: 769px;
+  --breakpoint-lg: 1025px;
+  --breakpoint-xl: 1181px;
+
+  --font-sans: "Adobe Clean", "Segoe UI", sans-serif;
+
+  --color-navy-950: #111d4a;
+  --color-navy-900: #172762;
+  --color-navy-800: #364fa8;
+  --color-navy-650: #6f87ee;
+  --color-navy-500: #9cb4ff;
+  --color-surface: #f7f9ff;
+  --color-surface-strong: #edf2ff;
+  --color-line: rgb(17 29 74 / 0.14);
+
+  --shadow-soft: 0 20px 60px rgb(17 29 74 / 0.16);
+  --shadow-card: 0 18px 42px rgb(17 29 74 / 0.16);
+  --shadow-card-hover: 0 26px 64px rgb(17 29 74 / 0.2);
+
+  --ease-snappy: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-smooth: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Layout variables that change per breakpoint. */
+:root {
+  --container: min(1160px, calc(100% - 48px));
+  --header-height: 108px;
+}
+@media (width < 1181px) {
+  :root {
+    --container: min(1080px, calc(100% - 40px));
+  }
+}
+@media (width < 1025px) {
+  :root {
+    --header-height: 96px;
+  }
+}
+@media (width < 769px) {
+  :root {
+    --container: min(calc(100% - 32px), 680px);
+  }
+}
+@media (width < 561px) {
+  :root {
+    --container: min(calc(100% - 28px), 520px);
+  }
+}
+
+/* ---------- Base typography ---------- */
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply overflow-x-hidden bg-white font-sans leading-[1.55] text-navy-950;
+    text-rendering: geometricPrecision;
+  }
+
+  :focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
+  }
+
+  /* One heading style site-wide: bold with slightly tight tracking. */
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+
+  h1,
+  h2,
+  h3 {
+    line-height: 1.04;
+  }
+
+  p {
+    line-height: 1.6;
+  }
+
+  h1 {
+    @apply mb-[1.1rem] text-[4.55rem] max-xl:text-[4.05rem] max-lg:text-[3.45rem] max-md:text-[2.86rem] max-sm:text-[2.42rem];
+  }
+
+  h2 {
+    @apply text-[3.05rem] max-xl:text-[2.75rem] max-lg:text-[2.45rem] max-md:text-[2.08rem] max-sm:text-[1.88rem];
+  }
+
+  h3 {
+    @apply text-[1.38rem] max-md:text-[1.2rem];
+  }
+
+  h4 {
+    @apply text-base;
+  }
+}
+
+/* ---------- Custom utilities ---------- */
+
+/* Small spaced-capitals label (dates, section labels, list titles). */
+@utility type-label {
+  font-size: 0.82rem;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+
+  @media (width < 561px) {
+    font-size: 0.76rem;
+    letter-spacing: 0.14em;
+  }
+}
+
+@utility site-container {
+  width: var(--container);
+  margin-inline: auto;
+}
+
+@utility section-dark {
+  color: var(--color-white);
+  background: linear-gradient(150deg, var(--color-navy-950) 0%, var(--color-navy-900) 54%, #273f8d 100%);
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgb(255 255 255 / 0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgb(255 255 255 / 0.035) 1px, transparent 1px);
+    background-size: 86px 86px;
+    opacity: 0.22;
+    pointer-events: none;
+  }
+}
+
+/* Hero team photo: solid down past the front row's faces (~57%), then easing
+   into the navy at the bottom where the title sits. */
+@utility hero-photo-mask {
+  mask-image: linear-gradient(
+    180deg,
+    black 0%,
+    black 57%,
+    rgb(0 0 0 / 0.86) 65%,
+    rgb(0 0 0 / 0.66) 74%,
+    rgb(0 0 0 / 0.44) 81%,
+    rgb(0 0 0 / 0.24) 88%,
+    rgb(0 0 0 / 0.09) 95%,
+    transparent 100%
+  );
+}
+
+/* Light shade at the top so the header logo and nav stay readable. */
+@utility hero-overlay {
+  background: linear-gradient(180deg, rgb(17 29 74 / 0.4) 0%, rgb(17 29 74 / 0) 28%);
+}
+
+@utility hero-grid {
+  background-image: linear-gradient(90deg, rgb(255 255 255 / 0.035) 1px, transparent 1px);
+  background-size: 72px 72px;
+}
+
+/* ---------- Reduced motion ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 1ms !important;
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}

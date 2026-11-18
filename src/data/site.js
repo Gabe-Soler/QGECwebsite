@@ -1,0 +1,138 @@
+// All editable site content lives here.
+// Image paths point into /public (e.g. "/images/..." -> public/images/...).
+
+export const conference = {
+  name: "Queen's Global Energy Conference",
+  year: "2027",
+  date: "January 30, 2027",
+  tagline: "Canada's premier university energy conference",
+  description:
+    "Join students, researchers, executives, and policy leaders for a one-day conference focused on the global energy industry.",
+  about:
+    "Queen's Global Energy Conference (QGEC) connects emerging talent with decision-makers shaping global energy markets. The conference combines keynote perspectives, technical sessions, and practical networking designed for both learning and sponsorship visibility.",
+  heroImage: "/images/team-hero-wide.jpg",
+  titleLines: ["Queen's", "Global Energy", "Conference 2027"],
+  highlights: [
+    { value: "Student-led", label: "Queen's engineering conference" },
+    { value: "Global energy", label: "Markets, policy, and innovation" },
+    { value: "Industry access", label: "Built for students and partners" }
+  ]
+};
+
+export const ctaLinks = {
+  sponsorInfoUrl: "/sponsorship-package.html",
+  sponsorUrl: "mailto:qgec@engsoc.queensu.ca",
+  prospectusUrl: "mailto:qgec@engsoc.queensu.ca?subject=Sponsorship%20Package%20Request"
+};
+
+export const navLinks = [
+  { id: "home", label: "Home" },
+  { id: "about", label: "About" },
+  { id: "sponsors", label: "Sponsors" },
+  { id: "team", label: "Team" },
+  { id: "faq", label: "FAQ" },
+  { id: "contact", label: "Contact" }
+];
+
+export const organizingCommittee = {
+  coChairs: [
+    { name: "Alison Whike", role: "Co-Chair", image: "/images/Team/Cochair/Aly-Headshot-opt.jpg" },
+    { name: "Matias Marjovsky", role: "Co-Chair", image: "/images/Team/Cochair/matias-opt.jpg" }
+  ],
+  directors: [
+    { name: "Avery Phelan", role: "Sponsorships", image: "/images/Team/Directors/Avery-Headshot-opt.jpg" },
+    { name: "Gabriel Soler", role: "Finance", image: "/images/Team/Directors/Gabe-Headshot-opt.jpg" },
+    { name: "Jamie Greenberg", role: "Speakers", image: "/images/Team/Directors/Jamie-Headshot-opt.jpg" },
+    { name: "Markus Pennant", role: "Logistics", image: "/images/Team/Directors/Markus-Headshot-opt.jpg" }
+  ]
+};
+
+// Sponsors for the current conference. Leave `logo` empty to show the name as text
+// until a logo file is added to public/images/Sponsors.
+export const currentSponsors = [
+  { name: "Hemisphere Energy", logo: "/images/Sponsors/hemisphere.png" },
+  { name: "CSA Group", logo: "/images/Sponsors/csa-group.svg" },
+  { name: "Orennia", logo: "/images/Sponsors/orennia.png" },
+  { name: "Enverus", logo: "/images/Sponsors/enverus.jpg" },
+  { name: "BBA Consultants", logo: "/images/Sponsors/bba.svg" },
+  { name: "Hatch", logo: "/images/Sponsors/hatch.png" },
+  { name: "Atura Power", logo: "" }
+];
+
+export const pastSponsors = [
+  { name: "RBC Capital Markets", logo: "/images/Sponsors/rbccm.png" },
+  { name: "Cannat", logo: "/images/Sponsors/cannat.png" },
+  { name: "DDIC", logo: "/images/Sponsors/DDIC.webp" },
+  { name: "GWLG", logo: "/images/Sponsors/GWLG.png" },
+  { name: "OWA", logo: "/images/Sponsors/OWA.png" },
+  { name: "TTA", logo: "/images/Sponsors/TTA.png" },
+  { name: "YCR", logo: "/images/Sponsors/YCR.webp" },
+  { name: "Bennett Jones", logo: "/images/Sponsors/bennettjones.jpg" },
+  { name: "CEEA", logo: "/images/Sponsors/ceea.svg" },
+  { name: "Hemisphere", logo: "/images/Sponsors/hemisphere.png" },
+  { name: "McDaniel", logo: "/images/Sponsors/mcdaniel.webp" },
+  { name: "Orennia", logo: "/images/Sponsors/orennia.png" },
+  { name: "Smith", logo: "/images/Sponsors/smith.png" },
+  { name: "WaterPower", logo: "/images/Sponsors/waterpower.png" }
+];
+
+export const faq = [
+  {
+    question: "When does registration open?",
+    answer: "Registration timeline is TBD. Updates will be posted on this page and official social channels."
+  },
+  {
+    question: "Are students from all faculties welcome?",
+    answer:
+      "Yes. QGEC is open to students and professionals with interests in energy, policy, finance, technology, and sustainability."
+  },
+  {
+    question: "How can organizations become sponsors?",
+    answer: "Use the sponsorship contact button above. Our team will share prospectus tiers and partnership options."
+  },
+  {
+    question: "Will sessions be recorded?",
+    answer: "Recording availability is TBD and depends on speaker permissions and session format."
+  }
+];
+
+export const contact = {
+  email: "qgec@engsoc.queensu.ca",
+  address: "45 Union St, Kingston, Ontario",
+  social: [
+    { label: "LinkedIn", url: "https://www.linkedin.com/company/qgec/" },
+    { label: "Instagram", url: "https://www.instagram.com/queens_qgec/" }
+  ]
+};
+
+/*
+ * Content for sections that were commented out of the original site
+ * (themes, speakers, agenda, venue). Not rendered yet — kept so it is
+ * easy to bring those sections back as components later.
+ */
+export const unusedContent = {
+  themes: [
+    { title: "Energy Markets", description: "Trade flows, market volatility, and long-term demand outlooks." },
+    { title: "Policy and Regulation", description: "Frameworks accelerating resilient and affordable energy systems." },
+    { title: "Infrastructure and Grid", description: "Grid modernization, storage, and transmission priorities." },
+    { title: "Climate and Transition", description: "Decarbonization strategy and realistic implementation pathways." },
+    { title: "Technology and Innovation", description: "New technologies from advanced materials to clean fuels." },
+    { title: "Careers in Energy", description: "Mentorship, recruiting, and pathways into energy leadership." }
+  ],
+  agenda: [
+    { time: "09:00", title: "Registration and Coffee", speaker: "QGEC Organizing Committee", location: "Main Lobby" },
+    { time: "10:00", title: "Opening Keynote", speaker: "TBD", location: "Main Hall" },
+    { time: "11:15", title: "Panel: Global Energy Security", speaker: "TBD", location: "Main Hall" },
+    { time: "12:30", title: "Networking Lunch", speaker: "-", location: "Atrium" },
+    { time: "13:45", title: "Fireside: Investment in Energy", speaker: "TBD", location: "Main Hall" },
+    { time: "15:00", title: "Student Innovation Showcase", speaker: "TBD", location: "Breakout Rooms" },
+    { time: "16:15", title: "Closing Remarks", speaker: "TBD", location: "Main Hall" },
+    { time: "17:00", title: "Reception", speaker: "-", location: "Atrium" }
+  ],
+  venue: {
+    name: "Goodes Hall",
+    address: "143 Union Street",
+    notes: "Travel details, accommodation blocks, and parking guidance will be published here.",
+    image: "/images/goodes-hall.jpg"
+  }
+};
