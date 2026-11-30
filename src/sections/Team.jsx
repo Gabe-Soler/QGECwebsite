@@ -50,8 +50,22 @@ function TierTitle({ children }) {
   );
 }
 
+/** A titled grid of small cards. Cards keep their five-across width, so any count stays centred. */
+function CardGrid({ title, members }) {
+  return (
+    <div className="relative mt-12 grid justify-items-center">
+      <TierTitle>{title}</TierTitle>
+      <div className="flex w-[min(1120px,100%)] flex-wrap justify-center gap-(--gap) [--gap:1rem] max-lg:[--gap:0.65rem] max-md:w-full max-md:[--gap:0.34rem] max-sm:[--gap:0.18rem]">
+        {members.map((member, index) => (
+          <TeamCard key={member.name} member={member} size="director" delay={(index % 5) * 30} />
+        ))}
+      </div>
+    </div>
+  );
+}
+
 export default function Team() {
-  const { coChairs, directors } = organizingCommittee;
+  const { coChairs, directors, coordinators } = organizingCommittee;
 
   return (
     <RevealSection
@@ -70,15 +84,8 @@ export default function Team() {
           </div>
         </div>
 
-        <div className="relative mt-12 grid justify-items-center">
-          <TierTitle>Directors</TierTitle>
-          {/* Cards keep their five-across width, so any count stays centred. */}
-          <div className="flex w-[min(1120px,100%)] flex-wrap justify-center gap-(--gap) [--gap:1rem] max-lg:[--gap:0.65rem] max-md:w-full max-md:[--gap:0.34rem] max-sm:[--gap:0.18rem]">
-            {directors.slice(0, 5).map((member, index) => (
-              <TeamCard key={member.name} member={member} size="director" delay={index * 30} />
-            ))}
-          </div>
-        </div>
+        <CardGrid title="Directors" members={directors} />
+        <CardGrid title="Coordinators" members={coordinators} />
       </div>
     </RevealSection>
   );
