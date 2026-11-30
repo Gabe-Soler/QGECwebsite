@@ -43,23 +43,35 @@ export const organizingCommittee = {
     { name: "Avery Phelan", role: "Sponsorships", image: "/images/Team/Directors/Avery-Headshot-opt.jpg" },
     { name: "Gabriel Soler", role: "Finance", image: "/images/Team/Directors/Gabe-Headshot-opt.jpg" },
     { name: "Jamie Greenberg", role: "Speakers", image: "/images/Team/Directors/Jamie-Headshot-opt.jpg" },
-    { name: "Markus Pennant", role: "Logistics", image: "/images/Team/Directors/Markus-Headshot-opt.jpg" }
+    { name: "Markus Pennant", role: "Logistics", image: "/images/Team/Directors/Markus-Headshot-opt.jpg" },
+    { name: "Samuel Cianchetti", role: "Marketing", image: "/images/Team/Directors/Samuel-Headshot-opt.jpg" }
+  ],
+  // Grouped by portfolio, in the same order as the directors above. The first-year rep sits last.
+  coordinators: [
+    { name: "Ava Fleming", role: "Sponsorships", image: "/images/Team/Coordinators/Ava-Headshot-opt.jpg" },
+    { name: "Charlotte Eden", role: "Sponsorships", image: "/images/Team/Coordinators/Charlotte-Headshot-opt.jpg" },
+    { name: "Adelene Leung", role: "Finance", image: "/images/Team/Coordinators/Adelene-Headshot-opt.jpg" },
+    { name: "Molly O'Connor", role: "Speakers", image: "/images/Team/Coordinators/Molly-Headshot-opt.jpg" },
+    { name: "Sahand Harirchi", role: "Speakers", image: "/images/Team/Coordinators/Sahand-Headshot-opt.jpg" },
+    { name: "Joshua Hutt", role: "Logistics", image: "/images/Team/Coordinators/Joshua-Headshot-opt.jpg" },
+    { name: "Brooke Diplock", role: "Logistics", image: "/images/Team/Coordinators/Brooke-Headshot-opt.jpg" },
+    { name: "Kiera Linhares", role: "Marketing", image: "/images/Team/Coordinators/Kiera-Headshot-opt.jpg" },
+    { name: "Gwen Reilly", role: "Marketing", image: "/images/Team/Coordinators/Gwen-Headshot-opt.jpg" },
+    { name: "Shaan Hirani", role: "First-Year Rep", image: "/images/Team/Coordinators/Shaan-Headshot-opt.jpg" }
   ]
 };
 
-// Sponsors for the current conference. Leave `logo` empty to show the name as text
-// until a logo file is added to public/images/Sponsors.
-export const currentSponsors = [
+// Current and past sponsors, shown together as one logo wall (current sponsors first).
+// List each organization once. Leave `logo` empty to show the name as text until a
+// logo file is added to public/images/Sponsors.
+export const sponsors = [
   { name: "Hemisphere Energy", logo: "/images/Sponsors/hemisphere.png" },
   { name: "CSA Group", logo: "/images/Sponsors/csa-group.svg" },
   { name: "Orennia", logo: "/images/Sponsors/orennia.png" },
-  { name: "Enverus", logo: "/images/Sponsors/enverus.jpg" },
+  { name: "CEEA", logo: "/images/Sponsors/ceea.svg" },
   { name: "BBA Consultants", logo: "/images/Sponsors/bba.svg" },
   { name: "Hatch", logo: "/images/Sponsors/hatch.png" },
-  { name: "Atura Power", logo: "" }
-];
-
-export const pastSponsors = [
+  { name: "Atura Power", logo: "" },
   { name: "RBC Capital Markets", logo: "/images/Sponsors/rbccm.png" },
   { name: "Cannat", logo: "/images/Sponsors/cannat.png" },
   { name: "DDIC", logo: "/images/Sponsors/DDIC.webp" },
@@ -68,10 +80,7 @@ export const pastSponsors = [
   { name: "TTA", logo: "/images/Sponsors/TTA.png" },
   { name: "YCR", logo: "/images/Sponsors/YCR.webp" },
   { name: "Bennett Jones", logo: "/images/Sponsors/bennettjones.jpg" },
-  { name: "CEEA", logo: "/images/Sponsors/ceea.svg" },
-  { name: "Hemisphere", logo: "/images/Sponsors/hemisphere.png" },
   { name: "McDaniel", logo: "/images/Sponsors/mcdaniel.webp" },
-  { name: "Orennia", logo: "/images/Sponsors/orennia.png" },
   { name: "Smith", logo: "/images/Sponsors/smith.png" },
   { name: "WaterPower", logo: "/images/Sponsors/waterpower.png" }
 ];
@@ -88,7 +97,7 @@ export const faq = [
   },
   {
     question: "How can organizations become sponsors?",
-    answer: "Use the sponsorship contact button above. Our team will share prospectus tiers and partnership options."
+    answer: "Email us at qgec@engsoc.queensu.ca. Our team will share prospectus tiers and partnership options."
   },
   {
     question: "Will sessions be recorded?",

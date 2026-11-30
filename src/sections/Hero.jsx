@@ -1,16 +1,10 @@
-import Button from "../components/Button";
-import { conference, ctaLinks } from "../data/site";
-
-const heroButton =
-  "max-md:min-h-[2.45rem] max-md:w-40 max-md:flex-none max-md:px-[0.72rem] max-md:py-[0.52rem] max-md:text-[0.78rem] " +
-  "max-sm:min-h-[2.25rem] max-sm:w-[clamp(8.7rem,38%,9.8rem)] max-sm:px-[0.56rem] max-sm:py-[0.44rem] max-sm:text-[0.72rem] " +
-  "max-sm:after:size-[0.34rem] max-sm:after:border-t-[1.5px] max-sm:after:border-r-[1.5px]";
+import { conference } from "../data/site";
 
 /*
  * Layout: the full team photo (cropped so the group is centred) shown at its
  * natural shape, fading into navy at the bottom. The title is pulled up to start
  * 60% down the photo, just below the front row's chins, so it never covers a
- * face at any screen width. The date, tagline, description and button follow on
+ * face at any screen width. The date, tagline and description follow on
  * solid navy.
  *
  * Photo is 2400x1265, so its height is 52.71% of its width. The title's negative
@@ -52,12 +46,6 @@ export default function Hero() {
         <p className="mt-3 max-w-[40rem] text-[1.05rem] leading-[1.6] text-white/72 max-sm:text-base max-sm:leading-[1.55]">
           {conference.description}
         </p>
-
-        <div className="mt-8 flex flex-wrap gap-[0.8rem] max-md:items-stretch max-md:justify-end max-sm:mt-[1.35rem] max-sm:flex-col max-sm:items-end max-sm:gap-2">
-          <Button href={ctaLinks.sponsorInfoUrl} variant="lightOutline" className={heroButton}>
-            Become a Sponsor
-          </Button>
-        </div>
       </div>
     </section>
   );
