@@ -56,7 +56,7 @@ export const organizingCommittee = {
     { name: "Sahand Harirchi", role: "Speakers", image: "/images/Team/Coordinators/Sahand-Headshot-opt.jpg" },
     { name: "Joshua Hutt", role: "Logistics", image: "/images/Team/Coordinators/Joshua-Headshot-opt.jpg" },
     { name: "Brooke Diplock", role: "Logistics", image: "/images/Team/Coordinators/Brooke-Headshot-opt.jpg" },
-    { name: "Kiera Linhares", role: "Marketing", image: "/images/Team/Coordinators/Kiera-Headshot-opt.jpg" },
+    { name: "Keira Linhares", role: "Marketing", image: "/images/Team/Coordinators/Keira-Headshot-opt.jpg" },
     { name: "Gwen Reilly", role: "Marketing", image: "/images/Team/Coordinators/Gwen-Headshot-opt.jpg" },
     { name: "Shaan Hirani", role: "First-Year Rep", image: "/images/Team/Coordinators/Shaan-Headshot-opt.jpg" }
   ]
