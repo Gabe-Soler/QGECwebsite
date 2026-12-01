@@ -1,4 +1,5 @@
-import { conference } from "../data/site";
+import Button from "../components/Button";
+import { conference, ctaLinks } from "../data/site";
 
 /*
  * Layout: the full team photo (cropped so the group is centred) shown at its
@@ -46,6 +47,9 @@ export default function Hero() {
         <p className="mt-3 max-w-[40rem] text-[1.05rem] leading-[1.6] text-white/72 max-sm:text-base max-sm:leading-[1.55]">
           {conference.description}
         </p>
+        <Button href={ctaLinks.ticketsUrl} variant="light" className="mt-7 max-sm:mt-6 max-sm:w-full">
+          Get Tickets
+        </Button>
       </div>
     </section>
   );

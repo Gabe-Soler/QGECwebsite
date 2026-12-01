@@ -17,6 +17,8 @@ const variants = {
   // Default dark button on light backgrounds.
   solid: `${lift} border-navy-950 bg-navy-950 text-white shadow-[0_16px_32px_rgb(17_29_74/0.18)] hover:border-navy-800 hover:bg-navy-800 focus-visible:border-navy-800 focus-visible:bg-navy-800`,
   outline: `${lift} border-navy-950/30 bg-navy-950/4 text-navy-950 hover:border-navy-950/42 hover:bg-navy-950/10 focus-visible:border-navy-950/42 focus-visible:bg-navy-950/10`,
+  // Solid white button for the main call to action on dark/navy backgrounds.
+  light: `${lift} border-white bg-white text-navy-950 shadow-[0_16px_32px_rgb(0_0_0/0.22)] hover:border-navy-500 hover:bg-navy-500 focus-visible:border-navy-500 focus-visible:bg-navy-500`,
   // Translucent outline used on dark/navy backgrounds.
   lightOutline: `${lift} border-white/66 bg-white/12 text-white hover:border-white/88 hover:bg-white/20 focus-visible:border-white/88 focus-visible:bg-white/20`,
   // Text-style link used in the info-page header.

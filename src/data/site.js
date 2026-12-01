@@ -20,6 +20,7 @@ export const conference = {
 };
 
 export const ctaLinks = {
+  ticketsUrl: "https://www.engsoc.queensu.ca/product/queens-global-energy-conference-tickets/",
   sponsorInfoUrl: "/sponsorship-package.html",
   sponsorUrl: "mailto:qgec@engsoc.queensu.ca",
   prospectusUrl: "mailto:qgec@engsoc.queensu.ca?subject=Sponsorship%20Package%20Request"
