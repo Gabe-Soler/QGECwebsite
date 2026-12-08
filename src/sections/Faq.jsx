@@ -1,7 +1,8 @@
 import { useRef, useState } from "react";
 import { Reveal, RevealSection } from "../components/Reveal";
-import SectionHeading, { sectionPadding } from "../components/SectionHeading";
+import { sectionPadding } from "../components/SectionHeading";
 import { faq } from "../data/site";
+import { splitGrid } from "./About";
 
 export default function Faq() {
   const [openItems, setOpenItems] = useState(() => new Set());
@@ -32,8 +33,9 @@ export default function Faq() {
 
   return (
     <RevealSection id="faq" className={`${sectionPadding} section-dark`}>
-      <div className="site-container relative">
-        <SectionHeading dark title="Frequently Asked Questions" />
+      {/* Heading on the left, questions in a readable column on the right. */}
+      <div className={`site-container relative ${splitGrid}`}>
+        <Reveal as="h2">Frequently Asked Questions</Reveal>
 
         <div className="grid border-t border-white/18">
           {faq.map((entry, index) => {
@@ -53,12 +55,12 @@ export default function Faq() {
                   aria-controls={panelId}
                   onClick={() => toggle(index)}
                   onKeyDown={(event) => onKeyDown(event, index)}
-                  className="flex w-full cursor-pointer items-center justify-between gap-4 py-[1.15rem] text-left text-[1.08rem] font-medium text-white max-sm:py-4"
+                  className="group flex w-full cursor-pointer items-center justify-between gap-5 py-5 text-left text-[1.12rem] font-medium text-white max-sm:py-[1.1rem] max-sm:text-[1.06rem]"
                 >
                   <span className="leading-[1.3]">{entry.question}</span>
                   <span
                     aria-hidden="true"
-                    className={`relative size-[1.2rem] flex-none border border-white/34 before:absolute before:top-1/2 before:left-1/2 before:h-px before:w-[0.55rem] before:-translate-1/2 before:bg-current after:absolute after:top-1/2 after:left-1/2 after:h-px after:w-[0.55rem] after:-translate-1/2 after:bg-current after:transition after:duration-280 after:ease-snappy ${
+                    className={`relative size-8 flex-none border border-white/34 transition-colors duration-280 ease-snappy group-hover:border-white/70 group-hover:bg-white/8 before:absolute before:top-1/2 before:left-1/2 before:h-[1.5px] before:w-3 before:-translate-1/2 before:bg-current after:absolute after:top-1/2 after:left-1/2 after:h-[1.5px] after:w-3 after:-translate-1/2 after:bg-current after:transition after:duration-280 after:ease-snappy ${
                       open ? "after:rotate-0 after:opacity-0" : "after:rotate-90"
                     }`}
                   />
@@ -76,7 +78,7 @@ export default function Faq() {
                   }`}
                 >
                   <div className="overflow-hidden">
-                    <p className="max-w-[68ch] pb-[1.15rem] text-white/78">{entry.answer}</p>
+                    <p className="max-w-[60ch] pr-12 pb-5 text-white/78 max-sm:pr-0">{entry.answer}</p>
                   </div>
                 </div>
               </Reveal>

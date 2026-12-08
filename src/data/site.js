@@ -64,12 +64,13 @@ export const organizingCommittee = {
 
 // Current and past sponsors, shown together as one logo wall (current sponsors first).
 // List each organization once. Leave `logo` empty to show the name as text until a
-// logo file is added to public/images/Sponsors.
+// logo file is added to public/images/Sponsors. Logos are sized automatically; add
+// `scale` (e.g. 1.2 or 0.9) to nudge one that looks too small or too big.
 export const sponsors = [
-  { name: "Hemisphere Energy", logo: "/images/Sponsors/hemisphere.png" },
+  { name: "Hemisphere Energy", logo: "/images/Sponsors/hemisphere.png", scale: 1.12 },
   { name: "CSA Group", logo: "/images/Sponsors/csa-group.svg" },
   { name: "Orennia", logo: "/images/Sponsors/orennia.png" },
-  { name: "CEEA", logo: "/images/Sponsors/ceea.svg" },
+  { name: "CEEA", logo: "/images/Sponsors/ceea.svg", scale: 1.28 },
   { name: "BBA Consultants", logo: "/images/Sponsors/bba.svg" },
   { name: "Hatch", logo: "/images/Sponsors/hatch.png" },
   { name: "Atura Power", logo: "" },
@@ -80,7 +81,7 @@ export const sponsors = [
   { name: "OWA", logo: "/images/Sponsors/OWA.png" },
   { name: "TTA", logo: "/images/Sponsors/TTA.png" },
   { name: "YCR", logo: "/images/Sponsors/YCR.webp" },
-  { name: "Bennett Jones", logo: "/images/Sponsors/bennettjones.jpg" },
+  { name: "Bennett Jones", logo: "/images/Sponsors/bennettjones.png" },
   { name: "McDaniel", logo: "/images/Sponsors/mcdaniel.webp" },
   { name: "Smith", logo: "/images/Sponsors/smith.png" },
   { name: "WaterPower", logo: "/images/Sponsors/waterpower.png" }

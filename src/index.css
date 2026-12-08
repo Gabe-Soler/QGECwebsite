@@ -113,7 +113,9 @@
 /* Layout variables that change per breakpoint. */
 :root {
   --container: min(1160px, calc(100% - 48px));
+  /* Header height at the top of the page, and once it shrinks into the sticky bar. */
   --header-height: 108px;
+  --bar-height: 72px;
 }
 @media (width < 1181px) {
   :root {
@@ -128,11 +130,13 @@
 @media (width < 769px) {
   :root {
     --container: min(calc(100% - 32px), 680px);
+    --bar-height: 64px;
   }
 }
 @media (width < 561px) {
   :root {
     --container: min(calc(100% - 28px), 520px);
+    --header-height: 76px;
   }
 }
 
@@ -166,10 +170,18 @@
   h2,
   h3 {
     line-height: 1.04;
+    text-wrap: balance;
   }
 
   p {
     line-height: 1.6;
+    text-wrap: pretty;
+  }
+
+  /* Nav links jump to sections; leave room for the sticky bar above them. */
+  main > section,
+  footer {
+    scroll-margin-top: calc(var(--bar-height) - 2rem);
   }
 
   h1 {
@@ -210,37 +222,50 @@
   margin-inline: auto;
 }
 
+/* Dark sections share the hero's flat navy so they read as one surface. */
 @utility section-dark {
   color: var(--color-white);
-  background: linear-gradient(150deg, var(--color-navy-950) 0%, var(--color-navy-900) 54%, #273f8d 100%);
-
-  &::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background-image:
-      linear-gradient(rgb(255 255 255 / 0.04) 1px, transparent 1px),
-      linear-gradient(90deg, rgb(255 255 255 / 0.035) 1px, transparent 1px);
-    background-size: 86px 86px;
-    opacity: 0.22;
-    pointer-events: none;
-  }
+  background: var(--color-navy-950);
 }
 
-/* Hero team photo: solid down past the front row's faces (~57%), then easing
-   into the navy at the bottom where the title sits. */
+/* Hero team photo: solid down past the front row's faces (~57% of the full
+   photo), then easing into the navy at the bottom where the title sits.
+   --hero-side fades the left/right edges once the photo stops growing (it is
+   capped at 1440px wide on big screens); it is 0 while the photo is full-bleed. */
 @utility hero-photo-mask {
-  mask-image: linear-gradient(
-    180deg,
-    black 0%,
-    black 57%,
-    rgb(0 0 0 / 0.86) 65%,
-    rgb(0 0 0 / 0.66) 74%,
-    rgb(0 0 0 / 0.44) 81%,
-    rgb(0 0 0 / 0.24) 88%,
-    rgb(0 0 0 / 0.09) 95%,
-    transparent 100%
-  );
+  --hero-side: clamp(0px, calc((100vw - 1440px) * 2), 12rem);
+  mask-image:
+    linear-gradient(
+      180deg,
+      black 0%,
+      black 57%,
+      rgb(0 0 0 / 0.86) 65%,
+      rgb(0 0 0 / 0.66) 74%,
+      rgb(0 0 0 / 0.44) 81%,
+      rgb(0 0 0 / 0.24) 88%,
+      rgb(0 0 0 / 0.09) 95%,
+      transparent 100%
+    ),
+    linear-gradient(90deg, transparent 0, black var(--hero-side), black calc(100% - var(--hero-side)), transparent 100%);
+  mask-composite: intersect;
+
+  /* From 1025px up the photo's top 6% is cropped away, so the same fade sits
+     at (stop - 6) / 94 of the shorter box. */
+  @media (width >= 1025px) {
+    mask-image:
+      linear-gradient(
+        180deg,
+        black 0%,
+        black 54.3%,
+        rgb(0 0 0 / 0.86) 62.8%,
+        rgb(0 0 0 / 0.66) 72.3%,
+        rgb(0 0 0 / 0.44) 79.8%,
+        rgb(0 0 0 / 0.24) 87.2%,
+        rgb(0 0 0 / 0.09) 94.7%,
+        transparent 100%
+      ),
+      linear-gradient(90deg, transparent 0, black var(--hero-side), black calc(100% - var(--hero-side)), transparent 100%);
+  }
 }
 
 /* Light shade at the top so the header logo and nav stay readable. */
