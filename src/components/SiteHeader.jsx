@@ -77,7 +77,7 @@ export default function SiteHeader() {
       ref={headerRef}
       id="top"
       className={[
-        "fixed inset-x-0 top-0 z-1200 h-(--header-height) text-white",
+        "fixed inset-x-0 top-0 z-1200 h-(--header-height) text-white animate-fade-in [animation-delay:150ms] motion-reduce:animate-none",
         "transition-[height,background-color,box-shadow] duration-360 ease-snappy",
         // Scrolled: shrink to the bar height (the mobile menu's offset follows the same variable).
         scrolled ? "[--header-height:var(--bar-height)]" : "",

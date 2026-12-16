@@ -50,8 +50,8 @@ export function Reveal({ as: Tag = "div", delay = 0, className = "", style, ...p
 
   return (
     <Tag
-      className={`transition duration-420 ease-smooth motion-reduce:translate-y-0 motion-reduce:opacity-100 ${
-        visible ? "translate-y-0 opacity-100" : "translate-y-3.5 opacity-0"
+      className={`transition duration-700 ease-smooth motion-reduce:translate-y-0 motion-reduce:opacity-100 ${
+        visible ? "translate-y-0 opacity-100" : "translate-y-5 opacity-0"
       } ${className}`}
       style={settled ? style : { transitionDelay: `${delay}ms`, ...style }}
       onTransitionEnd={(event) => {

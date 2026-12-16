@@ -44,7 +44,7 @@ export default function Faq() {
             const panelId = `faq-panel-${index}`;
 
             return (
-              <Reveal as="article" key={entry.question} className="border-b border-white/18">
+              <Reveal as="article" key={entry.question} delay={index * 50} className="border-b border-white/18">
                 <button
                   ref={(node) => {
                     buttonRefs.current[index] = node;

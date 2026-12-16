@@ -13,6 +13,14 @@ import { conference, ctaLinks } from "../data/site";
  * If you swap the photo, recalculate this from the new size and face position.
  * A soft navy text-shadow keeps the title readable where it crosses light clothing.
  *
+ * Below the title, the copy is split by role (desktop):
+ *  - left: tagline (the value statement) with the description under it;
+ *  - right, behind a hairline: the date on top and "Get Tickets" at the bottom,
+ *    so the facts and the action sit together and line up with the copy's edges.
+ * Below 1025px the right column drops under the copy.
+ *
+ * On load: photo settles in, then title, copy, and date/button rise in sequence.
+ *
  * Three sizes:
  *  - phones: the photo starts under the header strip, so the logo sits on navy
  *    instead of on people's faces;
@@ -20,6 +28,8 @@ import { conference, ctaLinks } from "../data/site";
  *  - 1025px and up: the top 6% (bare wall) is cropped. The photo always spans the
  *    full width, with no faded side edges.
  */
+const enter = "animate-rise motion-reduce:animate-none";
+
 export default function Hero() {
   const [first, second, ...rest] = conference.titleLines;
 
@@ -32,14 +42,16 @@ export default function Hero() {
           width="2400"
           height="1265"
           fetchPriority="high"
-          className="hero-photo-mask block aspect-[2400/1189] h-auto w-full object-cover object-bottom max-lg:aspect-[2400/1265]"
+          className="hero-photo-mask block aspect-[2400/1189] h-auto w-full animate-photo-in object-cover object-bottom motion-reduce:animate-none max-lg:aspect-[2400/1265]"
         />
         <div aria-hidden="true" className="hero-overlay absolute inset-0 max-sm:hidden" />
       </div>
 
       <div className="site-container relative -mt-[21.08%]">
         {/* Two lines on desktop ("Queen's Global Energy" / "Conference 2027"), three below that. */}
-        <h1 className="mb-0 max-w-[60rem] text-shadow-[0_2px_30px_rgb(17_29_74/0.7),0_1px_4px_rgb(17_29_74/0.45)] text-[4.55rem] leading-[0.98] font-bold tracking-[-0.02em] max-xl:text-[4.05rem] max-lg:text-[3.45rem] max-md:text-[3.12rem] max-sm:text-[2.72rem] max-xs:text-[2.46rem]">
+        <h1
+          className={`${enter} [animation-delay:250ms] mb-0 max-w-[60rem] text-shadow-[0_2px_30px_rgb(17_29_74/0.7),0_1px_4px_rgb(17_29_74/0.45)] text-[4.55rem] leading-[0.98] font-bold tracking-[-0.02em] max-xl:text-[4.05rem] max-lg:text-[3.45rem] max-md:text-[3.12rem] max-sm:text-[2.72rem] max-xs:text-[2.46rem]`}
+        >
           <span className="whitespace-nowrap max-lg:block">{first}</span>{" "}
           <span className="whitespace-nowrap max-lg:block">{second}</span>
           {rest.map((line) => (
@@ -50,17 +62,29 @@ export default function Hero() {
         </h1>
       </div>
 
-      <div className="site-container relative pt-[1.4rem] pb-16 max-md:pb-14 max-sm:pt-[1.2rem]">
-        <p className="type-label mb-3 text-white/70">{conference.date}</p>
-        <p className="max-w-[38rem] text-[1.55rem] leading-[1.3] font-normal text-white max-lg:text-[1.35rem] max-sm:text-[1.18rem] max-xs:text-[1.1rem]">
-          {conference.tagline}
-        </p>
-        <p className="mt-[0.6rem] max-w-[40rem] text-[1.05rem] leading-[1.6] text-white/72 max-sm:mt-3 max-sm:text-base max-sm:leading-[1.55]">
-          {conference.description}
-        </p>
-        <Button href={ctaLinks.ticketsUrl} variant="light" size="lg" className="mt-6 max-sm:w-full">
-          Get Tickets
-        </Button>
+      <div className="site-container relative grid grid-cols-[minmax(0,1fr)_auto] gap-x-16 gap-y-9 pt-10 pb-20 max-xl:gap-x-12 max-lg:grid-cols-1 max-md:pt-8 max-md:pb-16">
+        <div className={`${enter} [animation-delay:400ms] max-w-[40rem]`}>
+          <p className="text-[1.6rem] leading-[1.25] font-medium tracking-[-0.01em] text-white max-lg:text-[1.38rem] max-sm:text-[1.2rem] max-xs:text-[1.12rem]">
+            {conference.tagline}
+          </p>
+          <p className="mt-4 max-w-[36rem] text-[1.06rem] leading-[1.65] text-white/72 max-sm:mt-3 max-sm:text-base max-sm:leading-[1.55]">
+            {conference.description}
+          </p>
+        </div>
+
+        <div
+          className={`${enter} [animation-delay:550ms] flex min-w-[15rem] flex-col justify-between gap-6 border-l border-white/16 pl-10 max-lg:min-w-0 max-lg:flex-row max-lg:flex-wrap max-lg:items-center max-lg:border-t max-lg:border-l-0 max-lg:pt-8 max-lg:pl-0 max-sm:flex-col max-sm:items-stretch`}
+        >
+          <div>
+            <p className="type-label text-white/60">Save the date</p>
+            <p className="mt-2 text-[1.35rem] leading-[1.2] font-medium text-white max-sm:text-[1.2rem]">
+              <time dateTime="2027-01-30">{conference.date}</time>
+            </p>
+          </div>
+          <Button href={ctaLinks.ticketsUrl} variant="light" size="lg" className="self-start max-lg:self-auto max-sm:w-full">
+            Get Tickets
+          </Button>
+        </div>
       </div>
     </section>
   );
