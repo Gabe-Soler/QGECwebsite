@@ -17,15 +17,15 @@ import { conference, ctaLinks } from "../data/site";
  *  - phones: the photo starts under the header strip, so the logo sits on navy
  *    instead of on people's faces;
  *  - tablets: full photo behind the header;
- *  - 1025px and up: the top 6% (bare wall) is cropped and the photo stops growing
- *    at 1440px wide, which keeps the text and button from sinking down the page.
+ *  - 1025px and up: the top 6% (bare wall) is cropped. The photo always spans the
+ *    full width, with no faded side edges.
  */
 export default function Hero() {
   const [first, second, ...rest] = conference.titleLines;
 
   return (
     <section id="home" className="relative isolate overflow-hidden bg-navy-950 text-white max-sm:pt-(--header-height)">
-      <div className="relative mx-auto w-[min(100%,1440px)]">
+      <div className="relative w-full">
         <img
           src={conference.heroImage}
           alt=""
@@ -37,7 +37,7 @@ export default function Hero() {
         <div aria-hidden="true" className="hero-overlay absolute inset-0 max-sm:hidden" />
       </div>
 
-      <div className="site-container relative -mt-[calc(min(100%,1440px)*0.2108)]">
+      <div className="site-container relative -mt-[21.08%]">
         {/* Two lines on desktop ("Queen's Global Energy" / "Conference 2027"), three below that. */}
         <h1 className="mb-0 max-w-[60rem] text-shadow-[0_2px_30px_rgb(17_29_74/0.7),0_1px_4px_rgb(17_29_74/0.45)] text-[4.55rem] leading-[0.98] font-bold tracking-[-0.02em] max-xl:text-[4.05rem] max-lg:text-[3.45rem] max-md:text-[3.12rem] max-sm:text-[2.72rem] max-xs:text-[2.46rem]">
           <span className="whitespace-nowrap max-lg:block">{first}</span>{" "}

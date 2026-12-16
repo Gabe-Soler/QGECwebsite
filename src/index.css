@@ -230,10 +230,8 @@
 
 /* Hero team photo: solid down past the front row's faces (~57% of the full
    photo), then easing into the navy at the bottom where the title sits.
-   --hero-side fades the left/right edges once the photo stops growing (it is
-   capped at 1440px wide on big screens); it is 0 while the photo is full-bleed. */
+   The photo is always full-bleed, so the left/right edges are not faded. */
 @utility hero-photo-mask {
-  --hero-side: clamp(0px, calc((100vw - 1440px) * 2), 12rem);
   mask-image:
     linear-gradient(
       180deg,
@@ -245,9 +243,7 @@
       rgb(0 0 0 / 0.24) 88%,
       rgb(0 0 0 / 0.09) 95%,
       transparent 100%
-    ),
-    linear-gradient(90deg, transparent 0, black var(--hero-side), black calc(100% - var(--hero-side)), transparent 100%);
-  mask-composite: intersect;
+    );
 
   /* From 1025px up the photo's top 6% is cropped away, so the same fade sits
      at (stop - 6) / 94 of the shorter box. */
@@ -263,8 +259,7 @@
         rgb(0 0 0 / 0.24) 87.2%,
         rgb(0 0 0 / 0.09) 94.7%,
         transparent 100%
-      ),
-      linear-gradient(90deg, transparent 0, black var(--hero-side), black calc(100% - var(--hero-side)), transparent 100%);
+      );
   }
 }
 
