@@ -75,12 +75,9 @@ export default function Hero() {
         <div
           className={`${enter} [animation-delay:550ms] flex min-w-[15rem] flex-col justify-between gap-6 border-l border-white/16 pl-10 max-lg:min-w-0 max-lg:flex-row max-lg:flex-wrap max-lg:items-center max-lg:border-t max-lg:border-l-0 max-lg:pt-8 max-lg:pl-0 max-sm:flex-col max-sm:items-stretch`}
         >
-          <div>
-            <p className="type-label text-white/60">Save the date</p>
-            <p className="mt-2 text-[1.35rem] leading-[1.2] font-medium text-white max-sm:text-[1.2rem]">
-              <time dateTime="2027-01-30">{conference.date}</time>
-            </p>
-          </div>
+          <p className="text-[1.35rem] leading-[1.2] font-medium text-white max-sm:text-[1.2rem]">
+            <time dateTime="2027-01-30">{conference.date}</time>
+          </p>
           <Button href={ctaLinks.ticketsUrl} variant="light" size="lg" className="self-start max-lg:self-auto max-sm:w-full">
             Get Tickets
           </Button>
