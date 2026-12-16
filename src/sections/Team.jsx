@@ -33,9 +33,13 @@ function TeamCard({ member, size, delay, className = "" }) {
   );
 }
 
-function TierTitle({ children }) {
+// Left-aligned tier heading with a hairline under it, matched to its grid's width.
+function TierTitle({ className = "", children }) {
   return (
-    <Reveal as="h3" className="type-label mb-6 text-navy-950/60 max-sm:mb-5">
+    <Reveal
+      as="h3"
+      className={`mx-auto mb-7 border-b border-navy-950/14 pb-3 text-left text-[1.3rem] leading-[1.2] font-bold text-navy-950 max-md:text-[1.15rem] max-sm:mb-5 ${className}`}
+    >
       {children}
     </Reveal>
   );
@@ -48,7 +52,7 @@ function TierTitle({ children }) {
 function CardGrid({ title, members }) {
   return (
     <div className="mt-16 max-md:mt-12">
-      <TierTitle>{title}</TierTitle>
+      <TierTitle className="w-[min(1120px,100%)]">{title}</TierTitle>
       <div className="mx-auto flex w-[min(1120px,100%)] flex-wrap justify-center gap-x-(--gap) gap-y-9 [--cols:5] [--gap:1.5rem] max-lg:[--gap:1.1rem] max-md:gap-y-7 max-md:[--cols:3] max-sm:[--gap:0.75rem]">
         {members.map((member, index) => (
           <TeamCard
@@ -72,7 +76,7 @@ export default function Team() {
       <div className="site-container text-center">
         <SectionHeading centered title="The Team Behind QGEC" />
 
-        <TierTitle>Co-Chairs</TierTitle>
+        <TierTitle className="w-[min(36rem,100%)]">Co-Chairs</TierTitle>
         <div className="mx-auto grid w-[min(36rem,100%)] grid-cols-2 gap-6 max-sm:gap-3">
           {coChairs.slice(0, 2).map((member, index) => (
             <TeamCard key={member.name} member={member} size="cochair" delay={index * 40} />

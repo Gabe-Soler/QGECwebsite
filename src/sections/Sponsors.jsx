@@ -50,9 +50,6 @@ export default function Sponsors() {
           lead="A professional platform for organizations shaping the energy sector and the students preparing to lead it."
         />
 
-        <Reveal as="h3" className="type-label mb-7 text-navy-950/60">
-          Current &amp; Past Sponsors
-        </Reveal>
         {/* Fixed cells keep every row aligned: six across on desktop, three on tablets, two on phones. */}
         <div
           className="grid grid-cols-6 gap-x-6 gap-y-3 [--logo-base:4.1rem] max-lg:grid-cols-3 max-lg:gap-x-8 max-sm:grid-cols-2 max-sm:gap-x-5 max-sm:gap-y-2 max-sm:[--logo-base:3.7rem]"
