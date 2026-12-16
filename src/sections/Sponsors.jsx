@@ -43,9 +43,8 @@ function SponsorLogo({ sponsor }) {
 export default function Sponsors() {
   return (
     <RevealSection id="sponsors" className={`${sectionPadding} bg-white`}>
-      <div className="site-container text-center">
+      <div className="site-container">
         <SectionHeading
-          centered
           title="Partner organizations"
           lead="A professional platform for organizations shaping the energy sector and the students preparing to lead it."
         />

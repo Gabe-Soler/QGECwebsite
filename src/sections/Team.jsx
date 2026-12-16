@@ -25,12 +25,12 @@ function TeamCard({ member, delay, style, className = "" }) {
   );
 }
 
-// Left-aligned tier heading, matched to its grid's width.
+// Tier heading: more space above (mt on the tier) than below, so it belongs to its cards.
 function TierTitle({ className = "", children }) {
   return (
     <Reveal
       as="h3"
-      className={`mx-auto mb-6 text-left text-ink max-sm:mb-5 ${className}`}
+      className={`mb-5 text-ink max-sm:mb-4 ${className}`}
     >
       {children}
     </Reveal>
@@ -43,11 +43,11 @@ function TierTitle({ className = "", children }) {
  * every tier lines up under its heading. `centered` centres a short tier (the
  * co-chairs) under its full-width heading instead.
  */
-function CardGrid({ title, members, centered = false, className = "mt-16 max-md:mt-12" }) {
+function CardGrid({ title, members, centered = false, className = "mt-20 max-md:mt-14" }) {
   return (
     <div className={className}>
-      <TierTitle className="w-[min(1120px,100%)]">{title}</TierTitle>
-      <div className={`mx-auto flex w-[min(1120px,100%)] flex-wrap ${centered ? "justify-center" : "justify-start"} gap-x-(--gap) gap-y-9 [--cols:5] [--gap:1.5rem] max-lg:[--gap:1.1rem] max-md:gap-y-7 max-md:[--cols:3] max-sm:[--gap:0.75rem]`}>
+      <TierTitle>{title}</TierTitle>
+      <div className={`flex w-full flex-wrap ${centered ? "justify-center" : "justify-start"} gap-x-(--gap) gap-y-9 [--cols:5] [--gap:1.5rem] max-lg:[--gap:1.1rem] max-md:gap-y-7 max-md:[--cols:3] max-sm:[--gap:0.75rem]`}>
         {members.map((member, index) => (
           <TeamCard
             key={member.name}
@@ -72,8 +72,8 @@ export default function Team() {
 
   return (
     <RevealSection id="team" className={`${sectionPadding} bg-linear-to-b from-[#fbfcff] to-surface-strong`}>
-      <div className="site-container text-center">
-        <SectionHeading centered title="The team behind QGEC" />
+      <div className="site-container">
+        <SectionHeading title="The team behind QGEC" />
 
         <CardGrid title="Co-chairs" members={byLastName(coChairs.slice(0, 2))} centered className="" />
 

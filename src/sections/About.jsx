@@ -7,9 +7,9 @@ export const splitGrid =
 
 export default function About() {
   return (
-    // Same navy as the hero above, so spacing alone marks the new section.
-    <RevealSection id="about" className="section-dark relative pb-[6.1rem] max-md:pb-[4.4rem]">
-      <div className={`site-container pt-4 max-md:pt-2 ${splitGrid}`}>
+    // One step lighter than the hero navy, so the change of shade marks the new section.
+    <RevealSection id="about" className="relative bg-navy-900 pt-[6.1rem] pb-[6.1rem] text-white max-md:pt-[4.4rem] max-md:pb-[4.4rem]">
+      <div className={`site-container ${splitGrid}`}>
         <Reveal as="h2">Where energy, policy, and innovation converge</Reveal>
 
         <div>
@@ -18,11 +18,11 @@ export default function About() {
           </Reveal>
 
           <div
-            className="mt-10 grid grid-cols-3 gap-x-6 gap-y-5 max-sm:grid-cols-1"
+            className="mt-10 grid grid-cols-3 gap-3 max-sm:grid-cols-1"
             aria-label="Conference highlights"
           >
             {conference.highlights.map((item, index) => (
-              <Reveal as="article" key={item.value} delay={160 + index * 70} className="grid content-start gap-1">
+              <Reveal as="article" key={item.value} delay={160 + index * 70} className="grid content-start gap-1 bg-white/6 px-5 py-4">
                 <strong className="text-[1.0625rem] leading-[1.3] font-semibold tracking-[-0.01em] text-white">{item.value}</strong>
                 <span className="type-small text-on-dark-muted">{item.label}</span>
               </Reveal>

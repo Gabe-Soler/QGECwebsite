@@ -7,7 +7,7 @@ export default function Footer() {
     <RevealSection
       as="footer"
       id="contact"
-      className="bg-navy-950 pt-[3.25rem] pb-5 text-white"
+      className="bg-navy-1000 pt-[3.25rem] pb-5 text-white"
     >
       <Reveal className="site-container grid grid-cols-[minmax(0,1.4fr)_minmax(220px,0.6fr)] items-start gap-6 max-lg:grid-cols-1">
         <div>

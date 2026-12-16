@@ -20,7 +20,7 @@ export default function SectionHeading({ eyebrow, title, lead, centered = false,
       {eyebrow && <Eyebrow dark={dark}>{eyebrow}</Eyebrow>}
       <h2 className={tight ? "" : "mb-[1.1rem]"}>{title}</h2>
       {lead && (
-        <p className={`type-body-lg mx-auto max-w-[58ch] ${dark ? "text-on-dark-body" : "text-ink-body"}`}>{lead}</p>
+        <p className={`type-body-lg max-w-[58ch] ${centered ? "mx-auto" : ""} ${dark ? "text-on-dark-body" : "text-ink-body"}`}>{lead}</p>
       )}
     </Reveal>
   );

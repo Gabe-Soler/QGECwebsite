@@ -37,14 +37,14 @@ export default function Faq() {
       <div className={`site-container relative ${splitGrid}`}>
         <Reveal as="h2">Frequently asked questions</Reveal>
 
-        <div className="grid">
+        <div className="grid gap-2">
           {faq.map((entry, index) => {
             const open = openItems.has(index);
             const questionId = `faq-question-${index}`;
             const panelId = `faq-panel-${index}`;
 
             return (
-              <Reveal as="article" key={entry.question} delay={index * 50}>
+              <Reveal as="article" key={entry.question} delay={index * 50} className="bg-white/4 px-5 transition-colors duration-280 ease-snappy hover:bg-white/6 max-sm:px-4">
                 <button
                   ref={(node) => {
                     buttonRefs.current[index] = node;
