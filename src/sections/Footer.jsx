@@ -7,7 +7,7 @@ export default function Footer() {
     <RevealSection
       as="footer"
       id="contact"
-      className="border-t border-white/16 bg-navy-950 pt-[3.25rem] pb-5 text-white"
+      className="bg-navy-950 pt-[3.25rem] pb-5 text-white"
     >
       <Reveal className="site-container grid grid-cols-[minmax(0,1.4fr)_minmax(220px,0.6fr)] items-start gap-6 max-lg:grid-cols-1">
         <div>
@@ -35,7 +35,7 @@ export default function Footer() {
         </div>
       </Reveal>
 
-      <Reveal className="site-container mt-[1.4rem] border-t border-white/14 pt-[0.9rem]">
+      <Reveal className="site-container mt-10 max-md:mt-8">
         <p className="type-small my-[0.35rem] text-on-dark-muted">
           © {new Date().getFullYear()} {conference.name}. All rights reserved.
         </p>

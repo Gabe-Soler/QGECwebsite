@@ -25,12 +25,12 @@ function TeamCard({ member, delay, style, className = "" }) {
   );
 }
 
-// Left-aligned tier heading with a hairline under it, matched to its grid's width.
+// Left-aligned tier heading, matched to its grid's width.
 function TierTitle({ className = "", children }) {
   return (
     <Reveal
       as="h3"
-      className={`mx-auto mb-7 border-b border-navy-950/14 pb-3 text-left text-ink max-sm:mb-5 ${className}`}
+      className={`mx-auto mb-6 text-left text-ink max-sm:mb-5 ${className}`}
     >
       {children}
     </Reveal>

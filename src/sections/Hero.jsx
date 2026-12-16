@@ -15,7 +15,7 @@ import { conference, ctaLinks } from "../data/site";
  *
  * Below the title, the copy is split by role (desktop):
  *  - left: tagline (the value statement) with the description under it;
- *  - right, behind a hairline: the date and venue on top and "Get tickets" at the bottom,
+ *  - right: the date and venue on top and "Get tickets" at the bottom,
  *    so the facts and the action sit together and line up with the copy's edges.
  * Below 1025px the right column drops under the copy.
  *
@@ -73,7 +73,7 @@ export default function Hero() {
         </div>
 
         <div
-          className={`${enter} [animation-delay:550ms] flex min-w-[15rem] flex-col justify-between gap-6 border-l border-white/16 pl-10 max-lg:min-w-0 max-lg:flex-row max-lg:flex-wrap max-lg:items-center max-lg:border-t max-lg:border-l-0 max-lg:pt-8 max-lg:pl-0 max-sm:flex-col max-sm:items-stretch`}
+          className={`${enter} [animation-delay:550ms] flex min-w-[15rem] flex-col justify-between gap-6 max-lg:min-w-0 max-lg:flex-row max-lg:flex-wrap max-lg:items-center max-sm:flex-col max-sm:items-stretch`}
         >
           <div>
             <p className="type-lead text-white">

@@ -7,9 +7,9 @@ export const splitGrid =
 
 export default function About() {
   return (
-    // Same navy as the hero above, so a hairline (not a colour change) marks the new section.
+    // Same navy as the hero above, so spacing alone marks the new section.
     <RevealSection id="about" className="section-dark relative pb-[6.1rem] max-md:pb-[4.4rem]">
-      <div className={`site-container border-t border-white/14 pt-18 max-md:pt-14 ${splitGrid}`}>
+      <div className={`site-container pt-4 max-md:pt-2 ${splitGrid}`}>
         <Reveal as="h2">Where energy, policy, and innovation converge</Reveal>
 
         <div>
@@ -18,7 +18,7 @@ export default function About() {
           </Reveal>
 
           <div
-            className="mt-9 grid grid-cols-3 gap-x-6 gap-y-5 border-t border-white/14 pt-6 max-sm:grid-cols-1"
+            className="mt-10 grid grid-cols-3 gap-x-6 gap-y-5 max-sm:grid-cols-1"
             aria-label="Conference highlights"
           >
             {conference.highlights.map((item, index) => (

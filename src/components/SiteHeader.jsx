@@ -81,7 +81,7 @@ export default function SiteHeader() {
         "transition-[height,background-color,box-shadow] duration-360 ease-snappy",
         // Scrolled: shrink to the bar height (the mobile menu's offset follows the same variable).
         scrolled ? "[--header-height:var(--bar-height)]" : "",
-        scrolled || open ? "bg-navy-950 shadow-[0_1px_0_rgb(255_255_255/0.12)]" : ""
+        scrolled || open ? "bg-navy-950" : ""
       ].join(" ")}
     >
       <div className="site-container relative flex h-full items-center justify-between gap-4 max-lg:static">
@@ -125,7 +125,7 @@ export default function SiteHeader() {
                   "after:transition-transform after:duration-280 after:ease-snappy max-lg:after:hidden",
                   current ? "opacity-100 after:scale-x-100" : "opacity-78 after:scale-x-0",
                   // Mobile menu rows.
-                  "max-lg:min-h-14 max-lg:justify-start max-lg:border-b max-lg:border-white/12 max-lg:text-[1.125rem]"
+                  "max-lg:min-h-14 max-lg:justify-start max-lg:text-[1.125rem]"
                 ].join(" ")}
               >
                 {label}
