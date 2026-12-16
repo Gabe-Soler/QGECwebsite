@@ -10,7 +10,7 @@ export default function About() {
     // Same navy as the hero above, so a hairline (not a colour change) marks the new section.
     <RevealSection id="about" className="section-dark relative pb-[6.1rem] max-md:pb-[4.4rem]">
       <div className={`site-container border-t border-white/14 pt-18 max-md:pt-14 ${splitGrid}`}>
-        <Reveal as="h2">Where Energy, Policy, and Innovation Converge</Reveal>
+        <Reveal as="h2">Where energy, policy, and innovation converge</Reveal>
 
         <div>
           <Reveal as="p" delay={80} className="max-w-[62ch] text-[1.06rem] leading-[1.65] text-white/86">

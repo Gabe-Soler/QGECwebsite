@@ -73,9 +73,9 @@ export default function Team() {
   return (
     <RevealSection id="team" className={`${sectionPadding} bg-linear-to-b from-[#fbfcff] to-surface-strong`}>
       <div className="site-container text-center">
-        <SectionHeading centered title="The Team Behind QGEC" />
+        <SectionHeading centered title="The team behind QGEC" />
 
-        <CardGrid title="Co-Chairs" members={byLastName(coChairs.slice(0, 2))} centered className="" />
+        <CardGrid title="Co-chairs" members={byLastName(coChairs.slice(0, 2))} centered className="" />
 
         <CardGrid title="Directors" members={byLastName(directors)} />
         <CardGrid title="Coordinators" members={byLastName(coordinators)} />

@@ -2,20 +2,22 @@
 // Image paths point into /public (e.g. "/images/..." -> public/images/...).
 
 export const conference = {
-  name: "Queen's Global Energy Conference",
+  name: "Queen’s Global Energy Conference",
   year: "2027",
   date: "January 30, 2027",
-  tagline: "Canada's premier university energy conference",
+  venue: "Ban Righ Hall",
+  venueDetail: "Queen’s University, Kingston",
+  tagline: "Canada’s premier university energy conference",
   description:
     "Join students, researchers, executives, and policy leaders for a one-day conference focused on the global energy industry.",
   about:
-    "Queen's Global Energy Conference (QGEC) connects emerging talent with decision-makers shaping global energy markets. The conference combines keynote perspectives, technical sessions, and practical networking designed for both learning and sponsorship visibility.",
+    "Queen’s Global Energy Conference (QGEC) connects emerging talent with decision-makers shaping global energy markets. The conference combines keynote perspectives, technical sessions, and practical networking designed for both learning and sponsorship visibility.",
   heroImage: "/images/team-hero-wide.jpg",
-  titleLines: ["Queen's", "Global Energy", "Conference 2027"],
+  titleLines: ["Queen’s", "Global Energy", "Conference 2027"],
   highlights: [
-    { value: "Student-led", label: "Queen's engineering conference" },
-    { value: "Global energy", label: "Markets, policy, and innovation" },
-    { value: "Industry access", label: "Built for students and partners" }
+    { value: "January 30, 2027", label: "One-day conference" },
+    { value: "Ban Righ Hall", label: "Queen’s University, Kingston" },
+    { value: "All faculties", label: "Open to students and professionals" }
   ]
 };
 
@@ -37,8 +39,8 @@ export const navLinks = [
 
 export const organizingCommittee = {
   coChairs: [
-    { name: "Alison Whike", role: "Co-Chair", image: "/images/Team/Cochair/Aly-Headshot-opt.jpg" },
-    { name: "Matias Marjovsky", role: "Co-Chair", image: "/images/Team/Cochair/matias-opt.jpg" }
+    { name: "Alison Whike", role: "Co-chair", image: "/images/Team/Cochair/Aly-Headshot-opt.jpg" },
+    { name: "Matias Marjovsky", role: "Co-chair", image: "/images/Team/Cochair/matias-opt.jpg" }
   ],
   directors: [
     { name: "Avery Phelan", role: "Sponsorships", image: "/images/Team/Directors/Avery-Headshot-opt.jpg" },
@@ -52,13 +54,13 @@ export const organizingCommittee = {
     { name: "Ava Fleming", role: "Sponsorships", image: "/images/Team/Coordinators/Ava-Headshot-opt.jpg" },
     { name: "Charlotte Eden", role: "Sponsorships", image: "/images/Team/Coordinators/Charlotte-Headshot-opt.jpg" },
     { name: "Adelene Leung", role: "Finance", image: "/images/Team/Coordinators/Adelene-Headshot-opt.jpg" },
-    { name: "Molly O'Connor", role: "Speakers", image: "/images/Team/Coordinators/Molly-Headshot-opt.jpg" },
+    { name: "Molly O’Connor", role: "Speakers", image: "/images/Team/Coordinators/Molly-Headshot-opt.jpg" },
     { name: "Sahand Harirchi", role: "Speakers", image: "/images/Team/Coordinators/Sahand-Headshot-opt.jpg" },
     { name: "Joshua Hutt", role: "Logistics", image: "/images/Team/Coordinators/Joshua-Headshot-opt.jpg" },
     { name: "Brooke Diplock", role: "Logistics", image: "/images/Team/Coordinators/Brooke-Headshot-opt.jpg" },
     { name: "Keira Linhares", role: "Marketing", image: "/images/Team/Coordinators/Keira-Headshot-opt.jpg" },
     { name: "Gwen Reilly", role: "Marketing", image: "/images/Team/Coordinators/Gwen-Headshot-opt.jpg" },
-    { name: "Shaan Hirani", role: "First-Year Rep", image: "/images/Team/Coordinators/Shaan-Headshot-opt.jpg" }
+    { name: "Shaan Hirani", role: "First-year rep", image: "/images/Team/Coordinators/Shaan-Headshot-opt.jpg" }
   ]
 };
 
@@ -90,7 +92,7 @@ export const sponsors = [
 export const faq = [
   {
     question: "When does registration open?",
-    answer: "Registration is open now. Get your tickets using the \"Get Tickets\" button at the top of this page."
+    answer: "Registration is open now. Get your tickets using the “Get tickets” button at the top of this page."
   },
   {
     question: "Are students from all faculties welcome?",
@@ -100,10 +102,6 @@ export const faq = [
   {
     question: "How can organizations become sponsors?",
     answer: "Email us at qgec@engsoc.queensu.ca. Our team will share prospectus tiers and partnership options."
-  },
-  {
-    question: "Will sessions be recorded?",
-    answer: "Recording availability is TBD and depends on speaker permissions and session format."
   }
 ];
 
@@ -141,8 +139,8 @@ export const unusedContent = {
     { time: "17:00", title: "Reception", speaker: "-", location: "Atrium" }
   ],
   venue: {
-    name: "Goodes Hall",
-    address: "143 Union Street",
+    name: "Ban Righ Hall",
+    address: "",
     notes: "Travel details, accommodation blocks, and parking guidance will be published here.",
     image: "/images/goodes-hall.jpg"
   }

@@ -35,7 +35,7 @@ export default function Faq() {
     <RevealSection id="faq" className={`${sectionPadding} section-dark`}>
       {/* Heading on the left, questions in a readable column on the right. */}
       <div className={`site-container relative ${splitGrid}`}>
-        <Reveal as="h2">Frequently Asked Questions</Reveal>
+        <Reveal as="h2">Frequently asked questions</Reveal>
 
         <div className="grid border-t border-white/18">
           {faq.map((entry, index) => {

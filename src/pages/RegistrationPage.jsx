@@ -4,11 +4,11 @@ import InfoPage from "./InfoPage";
 export default function RegistrationPage() {
   return (
     <InfoPage
-      backLink={{ href: "/#home", label: "Back to Home" }}
+      backLink={{ href: "/#home", label: "Back to home" }}
       eyebrow="Registration"
-      title="Registration Is Not Open Yet"
+      title="Registration is not open yet"
       actions={[
-        { href: "/#home", label: "Return to QGEC Website", variant: "solid" },
+        { href: "/#home", label: "Return to QGEC website", variant: "solid" },
         { href: `mailto:${contact.email}`, label: "Contact QGEC", variant: "outline" }
       ]}
     >

@@ -4,12 +4,12 @@ import InfoPage from "./InfoPage";
 export default function SponsorshipPackagePage() {
   return (
     <InfoPage
-      backLink={{ href: "/#sponsors", label: "Back to Sponsors" }}
+      backLink={{ href: "/#sponsors", label: "Back to sponsors" }}
       eyebrow="Sponsorship"
-      title="Sponsorship Package"
+      title="Sponsorship package"
       actions={[
-        { href: ctaLinks.prospectusUrl, label: "Request Sponsorship Package", variant: "solid" },
-        { href: `mailto:${contact.email}`, label: "Email Sponsorship Team", variant: "outline" }
+        { href: ctaLinks.prospectusUrl, label: "Request sponsorship package", variant: "solid" },
+        { href: `mailto:${contact.email}`, label: "Email sponsorship team", variant: "outline" }
       ]}
     >
       Email us to request our sponsorship package for partnership tiers, visibility options, and details on{" "}

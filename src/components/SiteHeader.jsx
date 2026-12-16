@@ -4,7 +4,7 @@ import { externalProps } from "../lib/links";
 
 const initialSection = () => window.location.hash.slice(1) || "home";
 
-// White "Get Tickets" button used in the header bar and the mobile menu.
+// White "Get tickets" button used in the header bar and the mobile menu.
 // Each use adds its own display and size classes.
 const ticketButton =
   "items-center justify-center gap-[0.42rem] border border-white bg-white px-4 leading-none font-medium " +
@@ -138,7 +138,7 @@ export default function SiteHeader() {
             onClick={() => setOpen(false)}
             className={`${ticketButton} mt-7 hidden min-h-13 text-[1rem] max-lg:flex`}
           >
-            Get Tickets
+            Get tickets
           </a>
         </nav>
 
@@ -151,7 +151,7 @@ export default function SiteHeader() {
               scrolled && !open ? "" : "max-lg:invisible max-lg:opacity-0"
             }`}
           >
-            Get Tickets
+            Get tickets
           </a>
 
           <button

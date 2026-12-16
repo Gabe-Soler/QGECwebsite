@@ -46,7 +46,7 @@ export default function Sponsors() {
       <div className="site-container text-center">
         <SectionHeading
           centered
-          title="Partner Organizations"
+          title="Partner organizations"
           lead="A professional platform for organizations shaping the energy sector and the students preparing to lead it."
         />
 

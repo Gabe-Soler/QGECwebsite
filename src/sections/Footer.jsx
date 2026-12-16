@@ -12,8 +12,15 @@ export default function Footer() {
       <Reveal className="site-container grid grid-cols-[minmax(0,1.4fr)_minmax(220px,0.6fr)] items-start gap-6 max-lg:grid-cols-1">
         <div>
           <h2 className="mb-[0.8rem] max-w-[15ch] text-[2.2rem] max-md:text-[1.82rem]">{conference.name}</h2>
-          <p className="my-[0.35rem] text-white/76">Email: {contact.email}</p>
-          <p className="my-[0.35rem] text-white/76">Address: {contact.address}</p>
+          <address className="grid gap-1 not-italic text-white/76">
+            <a
+              href={`mailto:${contact.email}`}
+              className="w-fit underline decoration-white/30 underline-offset-4 transition-colors duration-280 ease-snappy hover:text-white hover:decoration-white"
+            >
+              {contact.email}
+            </a>
+            <span>{contact.address}</span>
+          </address>
         </div>
         <div className="flex flex-wrap justify-end gap-[0.6rem] max-lg:justify-start">
           {contact.social.map((item) => (
@@ -31,7 +38,7 @@ export default function Footer() {
 
       <Reveal className="site-container mt-[1.4rem] border-t border-white/14 pt-[0.9rem] text-[0.88rem]">
         <p className="my-[0.35rem] text-white/76">
-          Copyright {new Date().getFullYear()} {conference.name}. All rights reserved.
+          © {new Date().getFullYear()} {conference.name}. All rights reserved.
         </p>
       </Reveal>
     </RevealSection>
