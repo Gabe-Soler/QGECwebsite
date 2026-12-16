@@ -40,13 +40,14 @@ function TierTitle({ className = "", children }) {
 /**
  * A titled grid of cards: five across, or three across below 769px so names stay
  * readable on phones. Cards keep that width and rows start at the left edge, so
- * every tier lines up under its heading.
+ * every tier lines up under its heading. `centered` centres a short tier (the
+ * co-chairs) under its full-width heading instead.
  */
-function CardGrid({ title, members, className = "mt-16 max-md:mt-12" }) {
+function CardGrid({ title, members, centered = false, className = "mt-16 max-md:mt-12" }) {
   return (
     <div className={className}>
       <TierTitle className="w-[min(1120px,100%)]">{title}</TierTitle>
-      <div className="mx-auto flex w-[min(1120px,100%)] flex-wrap justify-start gap-x-(--gap) gap-y-9 [--cols:5] [--gap:1.5rem] max-lg:[--gap:1.1rem] max-md:gap-y-7 max-md:[--cols:3] max-sm:[--gap:0.75rem]">
+      <div className={`mx-auto flex w-[min(1120px,100%)] flex-wrap ${centered ? "justify-center" : "justify-start"} gap-x-(--gap) gap-y-9 [--cols:5] [--gap:1.5rem] max-lg:[--gap:1.1rem] max-md:gap-y-7 max-md:[--cols:3] max-sm:[--gap:0.75rem]`}>
         {members.map((member, index) => (
           <TeamCard
             key={member.name}
@@ -74,7 +75,7 @@ export default function Team() {
       <div className="site-container text-center">
         <SectionHeading centered title="The Team Behind QGEC" />
 
-        <CardGrid title="Co-Chairs" members={byLastName(coChairs.slice(0, 2))} className="" />
+        <CardGrid title="Co-Chairs" members={byLastName(coChairs.slice(0, 2))} centered className="" />
 
         <CardGrid title="Directors" members={byLastName(directors)} />
         <CardGrid title="Coordinators" members={byLastName(coordinators)} />
