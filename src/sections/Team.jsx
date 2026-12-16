@@ -4,8 +4,8 @@ import { organizingCommittee } from "../data/site";
 
 // Every card is the same size; the photo fills the card's width. Text is
 // left-aligned so names line up with the photo edge and the tier heading.
-const nameText = "mt-[0.85rem] text-[1.02rem] max-lg:text-[0.96rem] max-sm:mt-[0.65rem] max-sm:text-[0.92rem]";
-const roleText = "text-[0.9rem] max-sm:text-[0.875rem]";
+const nameText = "mt-3 text-[1rem] font-semibold tracking-[-0.01em] max-lg:text-[0.9375rem] max-sm:mt-2.5 max-sm:text-[0.875rem]";
+const roleText = "type-small max-sm:text-[0.8125rem]";
 
 function TeamCard({ member, delay, style, className = "" }) {
   return (
@@ -19,8 +19,8 @@ function TeamCard({ member, delay, style, className = "" }) {
           className="aspect-square w-full object-cover transition-transform duration-500 ease-smooth group-hover:scale-[1.04]"
         />
       </div>
-      <h3 className={`leading-[1.18] text-navy-950 ${nameText}`}>{member.name}</h3>
-      <p className={`mt-1 leading-[1.3] text-navy-950/68 ${roleText}`}>{member.role}</p>
+      <h3 className={`leading-[1.3] text-ink ${nameText}`}>{member.name}</h3>
+      <p className={`mt-0.5 text-ink-muted ${roleText}`}>{member.role}</p>
     </Reveal>
   );
 }
@@ -30,7 +30,7 @@ function TierTitle({ className = "", children }) {
   return (
     <Reveal
       as="h3"
-      className={`mx-auto mb-7 border-b border-navy-950/14 pb-3 text-left text-[1.3rem] leading-[1.2] font-bold text-navy-950 max-md:text-[1.15rem] max-sm:mb-5 ${className}`}
+      className={`mx-auto mb-7 border-b border-navy-950/14 pb-3 text-left text-ink max-sm:mb-5 ${className}`}
     >
       {children}
     </Reveal>

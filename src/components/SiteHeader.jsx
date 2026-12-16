@@ -8,7 +8,7 @@ const initialSection = () => window.location.hash.slice(1) || "home";
 // Each use adds its own display and size classes.
 const ticketButton =
   "items-center justify-center gap-[0.42rem] border border-white bg-white px-4 leading-none font-medium " +
-  "tracking-[0.01em] whitespace-nowrap text-navy-950 transition duration-280 ease-snappy hover:border-navy-500 hover:bg-navy-500 " +
+  "tracking-[-0.005em] whitespace-nowrap text-ink transition duration-280 ease-snappy hover:border-navy-500 hover:bg-navy-500 " +
   "focus-visible:border-navy-500 focus-visible:bg-navy-500 " +
   "after:size-[0.4rem] after:rotate-45 after:border-t-2 after:border-r-2 after:border-current";
 
@@ -118,14 +118,14 @@ export default function SiteHeader() {
                 aria-current={current ? "true" : undefined}
                 onClick={() => setOpen(false)}
                 className={[
-                  "relative inline-flex min-h-11 items-center justify-center text-[0.95rem] font-medium text-white",
-                  "transition-opacity duration-280 ease-snappy hover:opacity-100 focus-visible:opacity-100 max-xl:text-[0.9rem]",
+                  "relative inline-flex min-h-11 items-center justify-center text-[0.9375rem] font-medium tracking-[-0.005em] text-white",
+                  "transition-opacity duration-280 ease-snappy hover:opacity-100 focus-visible:opacity-100 max-xl:text-[0.875rem]",
                   // Underline marks the section in view (desktop).
                   "after:absolute after:inset-x-0 after:bottom-[0.45rem] after:h-0.5 after:origin-left after:bg-white",
                   "after:transition-transform after:duration-280 after:ease-snappy max-lg:after:hidden",
                   current ? "opacity-100 after:scale-x-100" : "opacity-78 after:scale-x-0",
                   // Mobile menu rows.
-                  "max-lg:min-h-14 max-lg:justify-start max-lg:border-b max-lg:border-white/12 max-lg:text-[1.18rem]"
+                  "max-lg:min-h-14 max-lg:justify-start max-lg:border-b max-lg:border-white/12 max-lg:text-[1.125rem]"
                 ].join(" ")}
               >
                 {label}

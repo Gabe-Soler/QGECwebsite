@@ -1,84 +1,10 @@
 @import "tailwindcss";
 
-/* ---------- Fonts (served from public/Font) ---------- */
-
-@font-face {
-  font-family: "Adobe Clean";
-  src: url("/Font/AdobeClean/_ttf/AdobeClean-Light.ttf") format("truetype");
-  font-weight: 300;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Adobe Clean";
-  src: url("/Font/AdobeClean/_ttf/AdobeClean-LightIt.ttf") format("truetype");
-  font-weight: 300;
-  font-style: italic;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Adobe Clean";
-  src: url("/Font/AdobeClean/_ttf/AdobeClean-Regular.ttf") format("truetype");
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Adobe Clean";
-  src: url("/Font/AdobeClean/_ttf/AdobeClean-It.ttf") format("truetype");
-  font-weight: 400;
-  font-style: italic;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Adobe Clean";
-  src: url("/Font/AdobeClean/AdobeClean-Medium.otf") format("opentype");
-  font-weight: 500;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Adobe Clean";
-  src: url("/Font/AdobeClean/_ttf/AdobeClean-Bold.ttf") format("truetype");
-  font-weight: 700;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Adobe Clean";
-  src: url("/Font/AdobeClean/_ttf/AdobeClean-BoldIt.ttf") format("truetype");
-  font-weight: 700;
-  font-style: italic;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Adobe Clean";
-  src: url("/Font/AdobeClean/_ttf/AdobeClean-ExtraBold.ttf") format("truetype");
-  font-weight: 800;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Adobe Clean";
-  src: url("/Font/AdobeClean/_ttf/AdobeClean-ExtraBoldIt.ttf") format("truetype");
-  font-weight: 800;
-  font-style: italic;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Adobe Clean";
-  src: url("/Font/AdobeClean/_ttf/AdobeClean-Black.ttf") format("truetype");
-  font-weight: 900;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Adobe Clean";
-  src: url("/Font/AdobeClean/_ttf/AdobeClean-BlackIt.ttf") format("truetype");
-  font-weight: 900;
-  font-style: italic;
-  font-display: swap;
-}
+/* ---------- Font ----------
+   Inter (variable, with optical sizing), self-hosted from the @fontsource
+   package: Vite bundles the font files with the site, so nothing loads from
+   Google. SIL Open Font License. */
+@import "@fontsource-variable/inter/opsz.css";
 
 /* ---------- Design tokens ----------
    Breakpoints mirror the original max-width media queries, used via
@@ -91,7 +17,7 @@
   --breakpoint-lg: 1025px;
   --breakpoint-xl: 1181px;
 
-  --font-sans: "Adobe Clean", "Segoe UI", sans-serif;
+  --font-sans: "Inter Variable", "Inter", "Segoe UI", system-ui, sans-serif;
 
   --color-navy-950: #111d4a;
   --color-navy-900: #172762;
@@ -101,6 +27,14 @@
   --color-surface: #f7f9ff;
   --color-surface-strong: #edf2ff;
   --color-line: rgb(17 29 74 / 0.14);
+
+  /* Text colours. Three steps per background: heading, body, muted (meta,
+     roles, captions). Muted still clears 4.5:1 contrast on both. */
+  --color-ink: #111d4a;
+  --color-ink-body: #3d4466;
+  --color-ink-muted: #5f6684;
+  --color-on-dark-body: rgb(255 255 255 / 0.8);
+  --color-on-dark-muted: rgb(255 255 255 / 0.64);
 
   --shadow-soft: 0 20px 60px rgb(17 29 74 / 0.16);
   --shadow-card: 0 18px 42px rgb(17 29 74 / 0.16);
@@ -182,8 +116,11 @@
   }
 
   body {
-    @apply overflow-x-hidden bg-white font-sans leading-[1.55] text-navy-950;
-    text-rendering: geometricPrecision;
+    @apply overflow-x-hidden bg-white font-sans text-[1rem] leading-[1.6] text-ink;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    /* Inter: disambiguated l and straight-sided digits read cleaner in UI copy. */
+    font-feature-settings: "cv05", "cv08";
   }
 
   :focus-visible {
@@ -191,19 +128,19 @@
     outline-offset: 3px;
   }
 
-  /* One heading style site-wide: bold with slightly tight tracking. */
+  /* Headings: semibold with tight tracking (Inter is wide at large sizes). */
   h1,
   h2,
   h3,
   h4 {
-    font-weight: 700;
+    font-weight: 600;
     letter-spacing: -0.02em;
   }
 
   h1,
   h2,
   h3 {
-    line-height: 1.04;
+    line-height: 1.1;
     text-wrap: balance;
   }
 
@@ -219,15 +156,15 @@
   }
 
   h1 {
-    @apply mb-[1.1rem] text-[4.55rem] max-xl:text-[4.05rem] max-lg:text-[3.45rem] max-md:text-[2.86rem] max-sm:text-[2.42rem];
+    @apply type-h1 mb-[1.1rem];
   }
 
   h2 {
-    @apply text-[3.05rem] max-xl:text-[2.75rem] max-lg:text-[2.45rem] max-md:text-[2.08rem] max-sm:text-[1.88rem];
+    @apply type-h2;
   }
 
   h3 {
-    @apply text-[1.38rem] max-md:text-[1.2rem];
+    @apply type-h3;
   }
 
   h4 {
@@ -237,18 +174,115 @@
 
 /* ---------- Custom utilities ---------- */
 
-/* Small spaced-capitals label (dates, section labels, list titles). */
-@utility type-label {
-  font-size: 0.82rem;
-  font-weight: 500;
-  line-height: 1.4;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
+/* ---------- Type scale ----------
+   Sizes step down at each breakpoint. Weights: 650 display, 600 headings and
+   names, 500 lead copy / nav / buttons, 400 body. */
 
-  @media (width < 561px) {
-    font-size: 0.76rem;
-    letter-spacing: 0.14em;
+/* Hero title only. */
+@utility type-display {
+  font-size: 4.25rem;
+  font-weight: 650;
+  line-height: 1.02;
+  letter-spacing: -0.022em;
+  @media (width < 1181px) {
+    font-size: 3.75rem;
   }
+  @media (width < 1025px) {
+    font-size: 3.25rem;
+  }
+  @media (width < 769px) {
+    font-size: 2.875rem;
+  }
+  @media (width < 561px) {
+    font-size: 2.5rem;
+  }
+  @media (width < 421px) {
+    font-size: 2.25rem;
+  }
+}
+
+/* Page title on the standalone info pages. */
+@utility type-h1 {
+  font-size: 3rem;
+  line-height: 1.05;
+  letter-spacing: -0.022em;
+  @media (width < 769px) {
+    font-size: 2.25rem;
+  }
+}
+
+/* Section headings. */
+@utility type-h2 {
+  font-size: 2.75rem;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  @media (width < 1181px) {
+    font-size: 2.5rem;
+  }
+  @media (width < 1025px) {
+    font-size: 2.25rem;
+  }
+  @media (width < 769px) {
+    font-size: 2rem;
+  }
+  @media (width < 561px) {
+    font-size: 1.75rem;
+  }
+}
+
+/* Sub-headings (team tiers). */
+@utility type-h3 {
+  font-size: 1.25rem;
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+  @media (width < 769px) {
+    font-size: 1.125rem;
+  }
+}
+
+/* Tagline / standout sentence. */
+@utility type-lead {
+  font-size: 1.375rem;
+  font-weight: 500;
+  line-height: 1.35;
+  letter-spacing: -0.015em;
+  @media (width < 1025px) {
+    font-size: 1.25rem;
+  }
+  @media (width < 561px) {
+    font-size: 1.125rem;
+  }
+}
+
+/* Paragraph copy. */
+@utility type-body-lg {
+  font-size: 1.0625rem;
+  line-height: 1.7;
+  letter-spacing: -0.005em;
+  @media (width < 561px) {
+    font-size: 1rem;
+    line-height: 1.65;
+  }
+}
+
+@utility type-body {
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+/* Roles, captions, footer fine print. */
+@utility type-small {
+  font-size: 0.875rem;
+  line-height: 1.45;
+}
+
+/* Small capitals label (info-page eyebrow). */
+@utility type-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
 }
 
 @utility site-container {

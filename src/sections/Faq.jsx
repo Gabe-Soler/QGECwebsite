@@ -55,7 +55,7 @@ export default function Faq() {
                   aria-controls={panelId}
                   onClick={() => toggle(index)}
                   onKeyDown={(event) => onKeyDown(event, index)}
-                  className="group flex w-full cursor-pointer items-center justify-between gap-5 py-5 text-left text-[1.12rem] font-medium text-white max-sm:py-[1.1rem] max-sm:text-[1.06rem]"
+                  className="group flex w-full cursor-pointer items-center justify-between gap-5 py-5 text-left text-[1.0625rem] leading-[1.4] font-medium tracking-[-0.01em] text-white max-sm:py-[1.1rem] max-sm:text-[1rem]"
                 >
                   <span className="leading-[1.3]">{entry.question}</span>
                   <span
@@ -78,7 +78,7 @@ export default function Faq() {
                   }`}
                 >
                   <div className="overflow-hidden">
-                    <p className="max-w-[60ch] pr-12 pb-5 text-white/78 max-sm:pr-0">{entry.answer}</p>
+                    <p className="type-body max-w-[60ch] pr-12 pb-5 text-on-dark-body max-sm:pr-0">{entry.answer}</p>
                   </div>
                 </div>
               </Reveal>

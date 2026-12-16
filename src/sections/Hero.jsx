@@ -50,7 +50,7 @@ export default function Hero() {
       <div className="site-container relative -mt-[21.08%]">
         {/* Two lines on desktop ("Queen's Global Energy" / "Conference 2027"), three below that. */}
         <h1
-          className={`${enter} [animation-delay:250ms] mb-0 max-w-[60rem] text-shadow-[0_2px_30px_rgb(17_29_74/0.7),0_1px_4px_rgb(17_29_74/0.45)] text-[4.55rem] leading-[0.98] font-bold tracking-[-0.02em] max-xl:text-[4.05rem] max-lg:text-[3.45rem] max-md:text-[3.12rem] max-sm:text-[2.72rem] max-xs:text-[2.46rem]`}
+          className={`${enter} [animation-delay:250ms] type-display mb-0 max-w-[60rem] text-shadow-[0_2px_30px_rgb(17_29_74/0.7),0_1px_4px_rgb(17_29_74/0.45)]`}
         >
           <span className="whitespace-nowrap max-lg:block">{first}</span>{" "}
           <span className="whitespace-nowrap max-lg:block">{second}</span>
@@ -64,10 +64,10 @@ export default function Hero() {
 
       <div className="site-container relative grid grid-cols-[minmax(0,1fr)_auto] gap-x-16 gap-y-9 pt-10 pb-20 max-xl:gap-x-12 max-lg:grid-cols-1 max-md:pt-8 max-md:pb-16">
         <div className={`${enter} [animation-delay:400ms] max-w-[40rem]`}>
-          <p className="text-[1.6rem] leading-[1.25] font-medium tracking-[-0.01em] text-white max-lg:text-[1.38rem] max-sm:text-[1.2rem] max-xs:text-[1.12rem]">
+          <p className="type-lead text-white">
             {conference.tagline}
           </p>
-          <p className="mt-4 max-w-[36rem] text-[1.06rem] leading-[1.65] text-white/72 max-sm:mt-3 max-sm:text-base max-sm:leading-[1.55]">
+          <p className="type-body-lg mt-4 max-w-[36rem] text-on-dark-body max-sm:mt-3">
             {conference.description}
           </p>
         </div>
@@ -76,10 +76,10 @@ export default function Hero() {
           className={`${enter} [animation-delay:550ms] flex min-w-[15rem] flex-col justify-between gap-6 border-l border-white/16 pl-10 max-lg:min-w-0 max-lg:flex-row max-lg:flex-wrap max-lg:items-center max-lg:border-t max-lg:border-l-0 max-lg:pt-8 max-lg:pl-0 max-sm:flex-col max-sm:items-stretch`}
         >
           <div>
-            <p className="text-[1.35rem] leading-[1.2] font-medium text-white max-sm:text-[1.2rem]">
+            <p className="type-lead text-white">
               <time dateTime="2027-01-30">{conference.date}</time>
             </p>
-            <p className="mt-1.5 text-[1.02rem] leading-[1.4] text-white/72 max-sm:text-[0.96rem]">
+            <p className="type-body mt-1 text-on-dark-muted">
               {conference.venue}, {conference.venueDetail}
             </p>
           </div>

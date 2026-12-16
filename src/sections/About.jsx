@@ -13,7 +13,7 @@ export default function About() {
         <Reveal as="h2">Where energy, policy, and innovation converge</Reveal>
 
         <div>
-          <Reveal as="p" delay={80} className="max-w-[62ch] text-[1.06rem] leading-[1.65] text-white/86">
+          <Reveal as="p" delay={80} className="type-body-lg max-w-[62ch] text-on-dark-body">
             {conference.about}
           </Reveal>
 
@@ -23,8 +23,8 @@ export default function About() {
           >
             {conference.highlights.map((item, index) => (
               <Reveal as="article" key={item.value} delay={160 + index * 70} className="grid content-start gap-1">
-                <strong className="text-[1.05rem] leading-[1.25] text-white">{item.value}</strong>
-                <span className="text-[0.9rem] leading-[1.4] text-white/70">{item.label}</span>
+                <strong className="text-[1.0625rem] leading-[1.3] font-semibold tracking-[-0.01em] text-white">{item.value}</strong>
+                <span className="type-small text-on-dark-muted">{item.label}</span>
               </Reveal>
             ))}
           </div>

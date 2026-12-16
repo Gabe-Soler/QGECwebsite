@@ -6,7 +6,7 @@ export function Eyebrow({ dark = false, className = "", children }) {
   return (
     <p
       className={`type-label mb-[0.8rem] ${
-        dark ? "text-white/70" : "text-navy-950/60"
+        dark ? "text-on-dark-muted" : "text-ink-muted"
       } ${className}`}
     >
       {children}
@@ -20,7 +20,7 @@ export default function SectionHeading({ eyebrow, title, lead, centered = false,
       {eyebrow && <Eyebrow dark={dark}>{eyebrow}</Eyebrow>}
       <h2 className={tight ? "" : "mb-[1.1rem]"}>{title}</h2>
       {lead && (
-        <p className={`mx-auto max-w-[58ch] text-[1.04rem] ${dark ? "text-white/74" : "text-navy-950/76"}`}>{lead}</p>
+        <p className={`type-body-lg mx-auto max-w-[58ch] ${dark ? "text-on-dark-body" : "text-ink-body"}`}>{lead}</p>
       )}
     </Reveal>
   );

@@ -67,7 +67,7 @@ export default function Sponsors() {
               {sponsor.logo ? (
                 <SponsorLogo sponsor={sponsor} />
               ) : (
-                <span className="text-[1.2rem] leading-[1.15] font-bold tracking-[-0.01em] text-neutral-700 opacity-80 transition-[color,opacity] duration-360 ease-snappy group-hover:text-navy-950 group-hover:opacity-100">
+                <span className="text-[1.2rem] leading-[1.15] font-semibold tracking-[-0.02em] text-ink-muted opacity-80 transition-[color,opacity] duration-360 ease-snappy group-hover:text-ink group-hover:opacity-100">
                   {sponsor.name}
                 </span>
               )}

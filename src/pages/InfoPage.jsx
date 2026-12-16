@@ -27,8 +27,8 @@ export default function InfoPage({ backLink, eyebrow, title, children, actions }
           <div className="site-container">
             <Eyebrow className="animate-rise motion-reduce:animate-none">{eyebrow}</Eyebrow>
             <div className="mt-[0.7rem] max-w-[min(760px,100%)] animate-rise [animation-delay:120ms] motion-reduce:animate-none border border-line bg-white/90 p-[2.35rem] shadow-card max-md:p-[1.7rem]">
-              <h1 className="text-[3.2rem] max-md:text-[2.3rem]">{title}</h1>
-              <p className="mt-[0.9rem] max-w-[62ch] text-[1.06rem] text-navy-950/82">{children}</p>
+              <h1>{title}</h1>
+              <p className="type-body-lg mt-[0.9rem] max-w-[62ch] text-ink-body">{children}</p>
               <div className="mt-[1.35rem] flex flex-wrap gap-3 max-md:items-stretch">
                 {actions.map(({ href, label, variant }) => (
                   <Button key={label} href={href} variant={variant} className="max-sm:w-full">
