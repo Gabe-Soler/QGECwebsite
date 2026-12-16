@@ -7,9 +7,9 @@ import { organizingCommittee } from "../data/site";
 const nameText = "mt-[0.85rem] text-[1.02rem] max-lg:text-[0.96rem] max-sm:mt-[0.65rem] max-sm:text-[0.92rem]";
 const roleText = "text-[0.9rem] max-sm:text-[0.875rem]";
 
-function TeamCard({ member, delay, className = "" }) {
+function TeamCard({ member, delay, style, className = "" }) {
   return (
-    <Reveal as="article" delay={delay} className={`group min-w-0 text-left ${className}`}>
+    <Reveal as="article" delay={delay} style={style} className={`group min-w-0 text-left ${className}`}>
       <div className="overflow-hidden bg-surface-strong">
         <img
           src={member.image}
@@ -51,8 +51,9 @@ function CardGrid({ title, members, className = "mt-16 max-md:mt-12" }) {
           <TeamCard
             key={member.name}
             member={member}
-            delay={(index % 5) * 30}
-            className="basis-[calc((100%-(var(--cols)-1)*var(--gap))/var(--cols))]"
+            delay="calc(var(--col) * 70ms)"
+            style={{ "--c-xl": index % 5, "--c-md": index % 3 }}
+            className="stagger-cols basis-[calc((100%-(var(--cols)-1)*var(--gap))/var(--cols))]"
           />
         ))}
       </div>

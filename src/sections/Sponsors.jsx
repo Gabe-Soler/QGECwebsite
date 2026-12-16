@@ -59,9 +59,10 @@ export default function Sponsors() {
             <Reveal
               as="article"
               key={sponsor.name}
-              delay={(index % 6) * 30}
+              delay="calc(var(--col) * 50ms)"
+              style={{ "--c-xl": index % 6, "--c-lg": index % 3, "--c-sm": index % 2 }}
               aria-label={sponsor.name}
-              className="group flex h-24 items-center justify-center px-1 py-3 max-sm:h-19 max-sm:py-2"
+              className="stagger-cols group flex h-24 items-center justify-center px-1 py-3 max-sm:h-19 max-sm:py-2"
             >
               {sponsor.logo ? (
                 <SponsorLogo sponsor={sponsor} />
