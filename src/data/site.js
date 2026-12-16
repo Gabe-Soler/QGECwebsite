@@ -90,7 +90,7 @@ export const sponsors = [
 export const faq = [
   {
     question: "When does registration open?",
-    answer: "Registration timeline is TBD. Updates will be posted on this page and official social channels."
+    answer: "Registration is open now. Get your tickets using the \"Get Tickets\" button at the top of this page."
   },
   {
     question: "Are students from all faculties welcome?",
