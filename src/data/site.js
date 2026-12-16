@@ -107,7 +107,6 @@ export const faq = [
 
 export const contact = {
   email: "qgec@engsoc.queensu.ca",
-  address: "45 Union St, Kingston, Ontario",
   social: [
     { label: "LinkedIn", url: "https://www.linkedin.com/company/qgec/" },
     { label: "Instagram", url: "https://www.instagram.com/queens_qgec/" }

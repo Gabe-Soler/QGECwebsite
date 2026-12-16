@@ -12,7 +12,6 @@ export default defineConfig({
       // Each page keeps its own URL, matching the original static site.
       input: {
         main: page("index.html"),
-        registration: page("registration.html"),
         sponsorship: page("sponsorship-package.html")
       }
     }

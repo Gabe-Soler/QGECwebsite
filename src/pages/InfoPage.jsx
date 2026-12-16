@@ -3,7 +3,7 @@ import { Eyebrow, sectionPadding } from "../components/SectionHeading";
 import SkipLink from "../components/SkipLink";
 import { conference } from "../data/site";
 
-/** Shared layout for the simple standalone pages (registration, sponsorship package). */
+/** Shared layout for the simple standalone pages (sponsorship package). */
 export default function InfoPage({ backLink, eyebrow, title, children, actions }) {
   return (
     <>
