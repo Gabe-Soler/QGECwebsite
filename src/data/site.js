@@ -1,10 +1,17 @@
 // All editable site content lives here.
 // Image paths point into /public (e.g. "/images/..." -> public/images/...).
 
+// Live site address, used for canonical links, social previews and search markup.
+export const siteUrl = "https://qgec.ca";
+// 1200x630 social preview card (LinkedIn, iMessage, Slack, etc.).
+export const ogImage = { path: "/images/og-card.jpg", width: 1200, height: 630 };
+
 export const conference = {
   name: "Queen’s Global Energy Conference",
   year: "2027",
   date: "January 30, 2027",
+  // Machine-readable date for <time>, Open Graph and schema.org Event markup.
+  isoDate: "2027-01-30",
   venue: "Ban Righ Hall",
   venueDetail: "Queen’s University, Kingston",
   tagline: "Canada’s premier university energy conference",

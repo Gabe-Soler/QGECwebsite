@@ -77,7 +77,7 @@ export default function Hero() {
         >
           <div>
             <p className="type-lead text-white">
-              <time dateTime="2027-01-30">{conference.date}</time>
+              <time dateTime={conference.isoDate}>{conference.date}</time>
             </p>
             <p className="type-body mt-1 text-on-dark-muted">
               {conference.venue}, {conference.venueDetail}

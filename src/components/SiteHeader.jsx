@@ -2,8 +2,6 @@ import { useEffect, useRef, useState } from "react";
 import { conference, ctaLinks, navLinks } from "../data/site";
 import { externalProps } from "../lib/links";
 
-const initialSection = () => window.location.hash.slice(1) || "home";
-
 // White "Get tickets" button used in the header bar and the mobile menu.
 // Each use adds its own display and size classes.
 const ticketButton =
@@ -16,7 +14,12 @@ export default function SiteHeader() {
   const headerRef = useRef(null);
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const [active, setActive] = useState(initialSection);
+  const [active, setActive] = useState("home");
+
+  // The page is pre-rendered with "home" active; pick up a #hash after hydration.
+  useEffect(() => {
+    if (window.location.hash) setActive(window.location.hash.slice(1));
+  }, []);
 
   // Shrink into a solid bar once the page has scrolled a little.
   useEffect(() => {
