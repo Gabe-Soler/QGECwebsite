@@ -7,8 +7,8 @@ import { conference, ctaLinks } from "../data/site";
  * never covers a face at any screen width. The date, tagline, description and
  * button follow on solid navy.
  *
- * Photo is 2400x1265, so its height is 52.71% of its width. The title's negative
- * top margin (a % of the photo's width) = 52.71% x (1 - 0.60) = 21.08%. It is
+ * Photo is 1500x844, so its height is 56.27% of its width. The title's negative
+ * top margin (a % of the photo's width) = 56.27% x (1 - 0.60) = 22.51%. It is
  * measured up from the photo's bottom edge, so cropping the top does not change it.
  * If you swap the photo, recalculate this from the new size and face position.
  * A soft navy text-shadow keeps the title readable where it crosses light clothing.
@@ -39,15 +39,15 @@ export default function Hero() {
         <img
           src={conference.heroImage}
           alt=""
-          width="2400"
-          height="1265"
+          width="1500"
+          height="844"
           fetchPriority="high"
-          className="hero-photo-mask block aspect-[2400/1189] h-auto w-full animate-photo-in object-cover object-bottom motion-reduce:animate-none max-lg:aspect-[2400/1265]"
+          className="hero-photo-mask block aspect-[1500/793] h-auto w-full animate-photo-in object-cover object-bottom motion-reduce:animate-none max-lg:aspect-[1500/844]"
         />
         <div aria-hidden="true" className="hero-overlay absolute inset-0 max-sm:hidden" />
       </div>
 
-      <div className="site-container relative -mt-[21.08%]">
+      <div className="site-container relative -mt-[22.51%]">
         {/* Two lines on desktop ("Queen's Global Energy" / "Conference 2027"), three below that. */}
         <h1
           className={`${enter} [animation-delay:250ms] type-display mb-0 max-w-[60rem] text-shadow-[0_2px_30px_rgb(17_29_74/0.7),0_1px_4px_rgb(17_29_74/0.45)]`}

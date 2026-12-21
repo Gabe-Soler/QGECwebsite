@@ -19,7 +19,7 @@ export const conference = {
     "Join students, researchers, executives, and policy leaders for a one-day conference focused on the global energy industry.",
   about:
     "Queen’s Global Energy Conference (QGEC) connects emerging talent with decision-makers shaping global energy markets. The conference combines keynote perspectives, technical sessions, and practical networking designed for both learning and sponsorship visibility.",
-  heroImage: "/images/team-hero-wide.jpg",
+  heroImage: "/images/hero-image-opt.jpg",
   titleLines: ["Queen’s", "Global Energy", "Conference 2027"],
   highlights: [
     { value: "January 30, 2027", label: "One-day conference" },
